@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Calendar � StudyPro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="global.css" /><link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="themes.css" /><link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="components.css" /><link rel="stylesheet" href="responsive.css" />
+  <style>
+    #calendar { border-radius: 12px; overflow: hidden; }
+
+    /* FullCalendar base overrides */
+    .fc { font-family: var(--font-primary) !important; }
+    .fc-theme-standard td,
+    .fc-theme-standard th,
+    .fc-theme-standard .fc-scrollgrid { border-color: var(--border-color) !important; }
+    .fc-daygrid-day          { background: var(--bg-secondary) !important; }
+    .fc-daygrid-day:hover    { background: rgba(99,102,241,0.05) !important; }
+    .fc-col-header-cell      { background: var(--bg-tertiary) !important; }
+    .fc-toolbar-title        { color: var(--text-primary) !important; font-family: var(--font-heading) !important; font-weight: 700 !important; }
+    .fc-button               { background: var(--color-primary) !important; border-color: var(--color-primary) !important; font-family: var(--font-primary) !important; border-radius: 8px !important; }
+    .fc-button-active        { background: var(--color-primary-hover) !important; }
+    .fc-day-today            { background: rgba(99,102,241,0.08) !important; }
+    .fc-event                { border-radius: 4px !important; font-size: 0.75rem !important; padding: 2px 6px !important; }
+    .fc-daygrid-event-dot    { display: none; }
+    .fc-list-event:hover td  { background: rgba(99,102,241,0.05) !important; }
+    .fc-list-table td,
+    .fc-list-table th        { border-color: var(--border-color) !important; color: var(--text-primary) !important; }
+    .fc-list-empty           { background: var(--bg-secondary) !important; color: var(--text-muted) !important; }
+
+    /* Light mode */
+    body.light-mode .fc-daygrid-day      { background: #fff !important; }
+    body.light-mode .fc-col-header-cell  { background: #F1F5F9 !important; }
+    body.light-mode .fc-theme-standard td,
+    body.light-mode .fc-theme-standard th { border-color: #E2E8F0 !important; }
+
+    /* ---- MOBILE � switch to list view, simplify toolbar ---- */
+    @media (max-width: 640px) {
+      /* Shrink toolbar buttons */
+      .fc-toolbar                { flex-wrap: wrap !important; gap: 8px !important; }
+      .fc-toolbar-chunk          { display: flex; gap: 4px; align-items: center; }
+      .fc-toolbar-title          { font-size: 1rem !important; }
+      .fc-button                 { padding: 6px 10px !important; font-size: 0.78rem !important; }
+      .fc-button-group .fc-button { padding: 6px 8px !important; }
+
+      /* Day grid: smaller day numbers */
+      .fc-daygrid-day-number     { font-size: 0.75rem !important; padding: 2px 4px !important; }
+      .fc-col-header-cell-cushion { font-size: 0.72rem !important; padding: 4px 2px !important; }
+      .fc-event                  { font-size: 0.68rem !important; padding: 1px 4px !important; }
+
+      /* List view: better spacing */
+      .fc-list-event-title       { font-size: 0.85rem !important; }
+      .fc-list-day-text,
+      .fc-list-day-side-text     { font-size: 0.85rem !important; }
+    }
+
+    @media (max-width: 400px) {
+      .fc-toolbar-title  { font-size: 0.9rem !important; }
+      .fc-button         { padding: 5px 7px !important; font-size: 0.72rem !important; }
+    }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo shimmer-text">StudyPro</div><div class="loader-dots"><span></span><span></span><span></span></div></div>
+<div class="app-layout">
+<aside id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo"><i class="fas fa-graduation-cap"></i></div><span class="sidebar-brand">StudyPro</span></div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">Main</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Dashboard"><a href="dashboard.html"><i class="fas fa-home"></i><span class="sidebar-nav-label-text">Dashboard</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Timetable"><a href="timetable.html"><i class="fas fa-calendar-week"></i><span class="sidebar-nav-label-text">Timetable</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Assignments"><a href="assignments.html"><i class="fas fa-tasks"></i><span class="sidebar-nav-label-text">Assignments</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Attendance"><a href="attendance.html"><i class="fas fa-user-check"></i><span class="sidebar-nav-label-text">Attendance</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Exams"><a href="exams.html"><i class="fas fa-file-alt"></i><span class="sidebar-nav-label-text">Exams</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="CGPA"><a href="cgpa.html"><i class="fas fa-award"></i><span class="sidebar-nav-label-text">CGPA</span></a></li>
+    </ul></div>
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">Productivity</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Productivity"><a href="productivity.html"><i class="fas fa-fire"></i><span class="sidebar-nav-label-text">Productivity</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Notes"><a href="notes.html"><i class="fas fa-sticky-note"></i><span class="sidebar-nav-label-text">Notes</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Analytics"><a href="analytics.html"><i class="fas fa-chart-bar"></i><span class="sidebar-nav-label-text">Analytics</span></a></li>
+    </ul></div>
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">CSE Hub</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Coding Hub"><a href="coding-hub.html"><i class="fas fa-code"></i><span class="sidebar-nav-label-text">Coding Hub</span></a></li>
+      <li class="sidebar-nav-item active" data-tooltip="Calendar"><a href="calendar.html"><i class="fas fa-calendar-alt"></i><span class="sidebar-nav-label-text">Calendar</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Study Plan"><a href="study-plan.html"><i class="fas fa-brain"></i><span class="sidebar-nav-label-text">Study Plan</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Settings"><a href="settings.html"><i class="fas fa-cog"></i><span class="sidebar-nav-label-text">Settings</span></a></li>
+    </ul></div>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-avatar">AS</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Singh</div><div class="sidebar-user-role">CSE | Sem 6</div></div></div></div>
+</aside>
+<header id="navbar">
+  <div class="navbar-left"><button class="sidebar-toggle-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button><span class="navbar-page-title">Calendar</span></div>
+  <div class="navbar-right"><span class="navbar-greeting" id="greeting-text"></span><button class="theme-toggle"><i class="fas fa-sun icon-sun"></i><i class="fas fa-moon icon-moon"></i></button><button class="notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button><div class="navbar-avatar">AS</div></div>
+</header>
+
+<main class="main-content">
+  <div class="page-hero" data-aos="fade-up">
+    <div style="position:relative;z-index:1">
+      <h1 class="page-hero-title"><i class="fas fa-calendar-alt" style="color:var(--color-primary)"></i> Smart Calendar</h1>
+      <p class="page-hero-subtitle">All your academic events, deadlines, and exams in one view.</p>
+      <button class="btn btn-primary" style="margin-top:16px;" onclick="openModal('add-event-modal')"><i class="fas fa-plus"></i> Add Event</button>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="card" data-aos="fade-up" style="margin-bottom:20px;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:0.85rem;">
+      <span style="font-weight:600;">Event Types:</span>
+      <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;background:#6366F1;border-radius:3px;"></span> Assignment</span>
+      <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;background:#EF4444;border-radius:3px;"></span> Exam</span>
+      <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;background:#10B981;border-radius:3px;"></span> Event</span>
+      <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;background:#F59E0B;border-radius:3px;"></span> Reminder</span>
+    </div>
+  </div>
+
+  <div class="card" data-aos="fade-up">
+    <div id="calendar"></div>
+  </div>
+</main>
+</div>
+
+<!-- Add Event Modal -->
+<div class="modal-overlay" id="add-event-modal">
+  <div class="modal">
+    <div class="modal-header"><h3 class="modal-title" id="event-modal-title">Add Event</h3><button class="modal-close" onclick="closeModal('add-event-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="form-group"><label>Event Title *</label><input type="text" id="ev-title" placeholder="e.g. DSA End Semester Exam" /></div>
+    <div class="form-row">
+      <div class="form-group"><label>Date *</label><input type="date" id="ev-date" /></div>
+      <div class="form-group"><label>End Date (optional)</label><input type="date" id="ev-end" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Type</label>
+        <select id="ev-type">
+          <option value="Assignment">Assignment</option>
+          <option value="Exam">Exam</option>
+          <option value="Event">Event</option>
+          <option value="Reminder">Reminder</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Time (optional)</label><input type="time" id="ev-time" /></div>
+    </div>
+    <div class="form-group"><label>Description</label><textarea id="ev-desc" rows="2" placeholder="Event details..."></textarea></div>
+    <input type="hidden" id="ev-edit-id" />
+    <div style="display:flex;gap:12px;justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="closeModal('add-event-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEvent()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="localstorage.js"></script><script src="api.js"></script><script src="cloud-sync.js"></script><script src="theme.js"></script>
+<script src="loader.js"></script><script src="scroll-top.js"></script>
+<script src="animations.js"></script><script src="main.js"></script>
+<script src="notifications.js"></script>
+<script src="calendar.js"></script>
+</body>
+</html>

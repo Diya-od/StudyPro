@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Timetable � StudyPro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="global.css" /><link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="themes.css" /><link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="components.css" /><link rel="stylesheet" href="responsive.css" />
+  <style>
+    .tt-container { overflow-x: auto; }
+    .tt-grid { display: grid; grid-template-columns: 90px repeat(6, 1fr); border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); min-width: 700px; }
+    .tt-head { background: var(--bg-tertiary); padding: 10px 8px; text-align: center; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); }
+    .tt-head.today-col { background: rgba(99,102,241,0.2); color: var(--color-primary); }
+    .tt-time { background: var(--bg-secondary); padding: 8px 4px; text-align: center; color: var(--text-muted); font-size: 0.75rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; min-height: 120px; }
+    .tt-cell { background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); border-left: 1px solid var(--border-color); min-height: 120px; padding: 4px; cursor: pointer; transition: background 0.2s; position: relative; }
+    .tt-cell:hover { background: rgba(99,102,241,0.08); }
+    .tt-cell.today-col { background: rgba(99,102,241,0.04); }
+    .subject-chip { border-radius: 6px; padding: 6px; height: 100%; min-height: 110px; display: flex; flex-direction: column; justify-content: flex-start; border-left: 3px solid; }
+    .subject-chip:hover { opacity: 0.85; transform: scale(1.02); }
+    .chip-name { font-weight: 700; font-size: 0.75rem; color: var(--text-primary); line-height: 1.2; }
+    .chip-room { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+    .chip-top { cursor: pointer; }
+
+    /* Multi-delete selection states */
+    .subject-chip.tt-selectable { cursor: pointer; position: relative; justify-content: center; transition: all 0.15s; }
+    .subject-chip.tt-selectable:hover { outline: 2px dashed var(--color-warning); outline-offset: -2px; }
+    .subject-chip.tt-selected { outline: 2px solid var(--color-danger); outline-offset: -2px; box-shadow: 0 0 0 3px rgba(239,68,68,0.2); }
+    .tt-select-check { position: absolute; top: 4px; right: 5px; font-size: 0.85rem; color: var(--color-danger); }
+    .subject-chip.tt-selectable:not(.tt-selected) .tt-select-check { color: var(--text-muted); opacity: 0.6; }
+
+    /* Present/Absent count row on chip */
+    .chip-att-count { display: flex; gap: 8px; margin-top: 5px; }
+    .chip-att-count span { font-size: 0.6rem; font-weight: 700; display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 20px; }
+    .chip-att-p { background: rgba(16,185,129,0.15); color: var(--color-success); }
+    .chip-att-a { background: rgba(239,68,68,0.15); color: var(--color-danger); }
+
+    /* Present/Absent action buttons on chip */
+    .chip-att-btns { display: flex; gap: 5px; margin-top: 5px; }
+    .chip-att-btn {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 3px 4px; border-radius: 6px; font-size: 0.62rem; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.15s;
+    }
+    .chip-att-btn-p { background: rgba(16,185,129,0.12); color: var(--color-success); border-color: rgba(16,185,129,0.3); }
+    .chip-att-btn-p:hover { background: var(--color-success); color: #fff; transform: scale(1.05); }
+    .chip-att-btn-a { background: rgba(239,68,68,0.12); color: var(--color-danger); border-color: rgba(239,68,68,0.3); }
+    .chip-att-btn-a:hover { background: var(--color-danger); color: #fff; transform: scale(1.05); }
+    .add-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; color: var(--color-primary); font-size: 1.2rem; transition: opacity 0.2s; }
+    .tt-cell:hover .add-icon { opacity: 0.6; }
+
+    /* -- Session banners -- */
+    .tt-session-banner {
+      background: linear-gradient(90deg, rgba(99,102,241,0.18), rgba(99,102,241,0.06));
+      border-top: 2px solid rgba(99,102,241,0.35);
+      border-bottom: 1px solid rgba(99,102,241,0.15);
+      padding: 5px 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-primary);
+    }
+    .tt-session-afternoon {
+      background: linear-gradient(90deg, rgba(6,182,212,0.14), rgba(6,182,212,0.04));
+      border-top-color: rgba(6,182,212,0.35);
+      border-bottom-color: rgba(6,182,212,0.12);
+      color: var(--color-accent);
+    }
+
+    /* -- Recess row -- */
+    .tt-recess-time {
+      background: rgba(245,158,11,0.08) !important;
+      color: var(--color-warning) !important;
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+    .tt-recess-cell {
+      background: rgba(245,158,11,0.05) !important;
+      cursor: default !important;
+    }
+    .recess-label {
+      font-size: 0.65rem;
+      color: var(--color-warning);
+      text-align: center;
+      padding: 4px 0;
+      font-weight: 600;
+    }
+
+    /* -- Period label inside time cell -- */
+    .tt-period-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-primary);
+      margin-top: 2px;
+      opacity: 0.8;
+    }
+    .tt-time-head { background: var(--bg-tertiary) !important; }
+
+    /* ---- Today's Attendance Panel ---- */
+    .att-lecture-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border-radius: 12px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      transition: all 0.2s ease; gap: 12px; flex-wrap: wrap;
+      animation: fadeInUp 0.35s ease both;
+    }
+    .att-lecture-row:hover { border-color: rgba(99,102,241,0.3); }
+    .att-lecture-info { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .att-lecture-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .att-lecture-name { font-weight: 600; font-size: 0.95rem; color: var(--text-primary); }
+    .att-lecture-time { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .att-lecture-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .att-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 16px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      border: 2px solid transparent; cursor: pointer; transition: all 0.2s;
+    }
+    .att-btn-present { background: rgba(16,185,129,0.1); color: var(--color-success); border-color: rgba(16,185,129,0.3); }
+    .att-btn-present:hover,.att-btn-present.active { background: var(--color-success); color: #fff; border-color: var(--color-success); transform: scale(1.04); }
+    .att-btn-absent { background: rgba(239,68,68,0.1); color: var(--color-danger); border-color: rgba(239,68,68,0.3); }
+    .att-btn-absent:hover,.att-btn-absent.active { background: var(--color-danger); color: #fff; border-color: var(--color-danger); transform: scale(1.04); }
+    .att-status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+    .att-status-badge.present { background: rgba(16,185,129,0.15); color: var(--color-success); }
+    .att-status-badge.absent  { background: rgba(239,68,68,0.15);  color: var(--color-danger); }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo shimmer-text">StudyPro</div><div class="loader-dots"><span></span><span></span><span></span></div></div>
+<div class="app-layout">
+<aside id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo"><i class="fas fa-graduation-cap"></i></div><span class="sidebar-brand">StudyPro</span></div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">Main</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Dashboard"><a href="dashboard.html"><i class="fas fa-home"></i><span class="sidebar-nav-label-text">Dashboard</span></a></li>
+      <li class="sidebar-nav-item active" data-tooltip="Timetable"><a href="timetable.html"><i class="fas fa-calendar-week"></i><span class="sidebar-nav-label-text">Timetable</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Assignments"><a href="assignments.html"><i class="fas fa-tasks"></i><span class="sidebar-nav-label-text">Assignments</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Attendance"><a href="attendance.html"><i class="fas fa-user-check"></i><span class="sidebar-nav-label-text">Attendance</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Exams"><a href="exams.html"><i class="fas fa-file-alt"></i><span class="sidebar-nav-label-text">Exams</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="CGPA"><a href="cgpa.html"><i class="fas fa-award"></i><span class="sidebar-nav-label-text">CGPA</span></a></li>
+    </ul></div>
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">Productivity</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Productivity"><a href="productivity.html"><i class="fas fa-fire"></i><span class="sidebar-nav-label-text">Productivity</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Notes"><a href="notes.html"><i class="fas fa-sticky-note"></i><span class="sidebar-nav-label-text">Notes</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Analytics"><a href="analytics.html"><i class="fas fa-chart-bar"></i><span class="sidebar-nav-label-text">Analytics</span></a></li>
+    </ul></div>
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">CSE Hub</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Coding Hub"><a href="coding-hub.html"><i class="fas fa-code"></i><span class="sidebar-nav-label-text">Coding Hub</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Calendar"><a href="calendar.html"><i class="fas fa-calendar-alt"></i><span class="sidebar-nav-label-text">Calendar</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Study Plan"><a href="study-plan.html"><i class="fas fa-brain"></i><span class="sidebar-nav-label-text">Study Plan</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Settings"><a href="settings.html"><i class="fas fa-cog"></i><span class="sidebar-nav-label-text">Settings</span></a></li>
+    </ul></div>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-avatar">AS</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Singh</div><div class="sidebar-user-role">CSE | Sem 6</div></div></div></div>
+</aside>
+<header id="navbar">
+  <div class="navbar-left"><button class="sidebar-toggle-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button><span class="navbar-page-title">Timetable</span></div>
+  <div class="navbar-right"><span class="navbar-greeting" id="greeting-text"></span><button class="theme-toggle"><i class="fas fa-sun icon-sun"></i><i class="fas fa-moon icon-moon"></i></button><button class="notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button><div class="navbar-avatar">AS</div></div>
+</header>
+<main class="main-content">
+  <div class="page-hero" data-aos="fade-up">
+    <div style="position:relative;z-index:1">
+      <h1 class="page-hero-title"><i class="fas fa-calendar-week" style="color:var(--color-primary)"></i> Smart Timetable</h1>
+      <p class="page-hero-subtitle">Plan your weekly schedule. Click any cell to add a subject.</p>
+      <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="openModal('add-subject-tt-modal')"><i class="fas fa-plus"></i> Add Class</button>
+        <button class="btn btn-secondary" onclick="exportTimetable()"><i class="fas fa-download"></i> Export</button>
+        <button class="btn btn-secondary" id="tt-delete-mode-btn" onclick="toggleDeleteMode()" style="color:var(--color-warning);border-color:rgba(245,158,11,0.3);"><i class="fas fa-trash-alt"></i> Select &amp; Delete</button>
+        <button class="btn btn-secondary" onclick="clearTimetable()" style="color:var(--color-danger);border-color:rgba(239,68,68,0.3);"><i class="fas fa-trash-alt"></i> Clear Whole Timetable</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="card" data-aos="fade-up" style="margin-bottom:20px;">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <span style="font-weight:600;font-size:0.85rem;">Subject Colors:</span>
+      <div id="color-legend" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <!-- Multi-delete action bar -->
+  <div id="tt-delete-bar" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border-radius:12px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <i class="fas fa-hand-pointer" style="color:var(--color-warning);"></i>
+      <span style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">Tap lectures to select, then delete.</span>
+      <span id="tt-delete-count" style="font-size:0.82rem;font-weight:700;color:var(--color-warning);padding:2px 10px;border-radius:20px;background:rgba(245,158,11,0.15);">0 selected</span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-secondary btn-sm" onclick="toggleDeleteMode()">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="tt-delete-selected-btn" onclick="deleteSelectedLectures()" disabled><i class="fas fa-trash"></i> Delete Selected</button>
+    </div>
+  </div>
+
+  <div class="card tt-container" data-aos="fade-up">
+    <div class="tt-grid" id="tt-grid"></div>
+  </div>
+
+  <!-- TODAY'S ATTENDANCE PANEL -->
+  <div id="today-att-panel" class="card" data-aos="fade-up" style="margin-top:24px;display:none;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h3 class="card-title" style="margin-bottom:4px;">
+          <i class="fas fa-calendar-check" style="color:var(--color-success)"></i>
+          Today's Attendance � <span style="color:var(--color-primary);" id="att-today-label"></span>
+        </h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">Mark each lecture as Present or Absent. Auto-syncs to your Attendance tracker.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);" id="att-progress-text">0/0 marked</span>
+        <div style="width:120px;height:6px;border-radius:3px;background:var(--bg-tertiary);overflow:hidden;">
+          <div id="att-progress-bar" style="height:100%;background:linear-gradient(90deg,var(--color-primary),var(--color-success));border-radius:3px;transition:width 0.4s ease;width:0%;"></div>
+        </div>
+      </div>
+    </div>
+    <div id="today-att-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div>
+</main>
+</div>
+
+<!-- Add Class Modal -->
+<div class="modal-overlay" id="add-subject-tt-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="tt-modal-title">Add Class</h3>
+      <button class="modal-close" onclick="closeModal('add-subject-tt-modal')"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Day *</label>
+        <select id="tt-day">
+          <option value="Monday">Monday</option><option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option><option value="Saturday">Saturday</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;justify-content:space-between;">
+          Time Slot *
+          <button type="button" onclick="toggleManualTime()" id="manual-time-toggle"
+            style="background:none;border:none;font-size:0.72rem;color:var(--color-primary);cursor:pointer;padding:0;font-weight:600;">
+            ?? Enter manually
+          </button>
+        </label>
+        <!-- Preset dropdown -->
+        <select id="tt-time-slot" onchange="syncTimeInputs()">
+          <option value="9:30-10:25">9:30 � 10:25 (Period 1)</option>
+          <option value="10:25-11:20">10:25 � 11:20 (Period 2)</option>
+          <option value="11:20-12:20" disabled style="color:var(--color-warning);">11:20 � 12:20 (Recess)</option>
+          <option value="12:20-1:15">12:20 � 1:15 (Period 3)</option>
+          <option value="1:15-2:10">1:15 � 2:10 (Period 4)</option>
+          <option value="2:30-3:25">2:30 � 3:25 (Period 5)</option>
+          <option value="3:25-4:20">3:25 � 4:20 (Period 6)</option>
+          <option value="custom">?? Custom (enter below)</option>
+        </select>
+        <!-- Manual time input � hidden by default -->
+        <div id="manual-time-wrap" style="display:none;margin-top:8px;">
+          <input type="text" id="tt-time-manual" placeholder="e.g. 7:30-8:30 or 14:00-15:30"
+                 style="font-size:0.875rem;" oninput="syncManualTime()" />
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">Format: start-end (e.g. 7:30-8:30)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group"><label>Subject Name *</label><input type="text" id="tt-subject" placeholder="e.g. Data Structures" /></div>
+    <div class="form-row">
+      <div class="form-group"><label>Subject Code</label><input type="text" id="tt-code" placeholder="e.g. CS301" /></div>
+      <div class="form-group"><label>Room / Lab</label><input type="text" id="tt-room" placeholder="e.g. CS-301" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Color</label>
+        <select id="tt-color">
+          <option value="#6366F1">Indigo</option><option value="#8B5CF6">Purple</option>
+          <option value="#06B6D4">Cyan</option><option value="#10B981">Green</option>
+          <option value="#F59E0B">Orange</option><option value="#EF4444">Red</option>
+          <option value="#3B82F6">Blue</option><option value="#EC4899">Pink</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn btn-secondary" onclick="closeModal('add-subject-tt-modal')">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="tt-delete-btn"
+              onclick="deleteTTClass(document.getElementById('tt-modal-title').dataset.editKey)"
+              style="display:none;">
+        <i class="fas fa-trash"></i> Delete This Slot
+      </button>
+      <button class="btn btn-primary" onclick="saveTTClass()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="localstorage.js"></script><script src="api.js"></script><script src="cloud-sync.js"></script><script src="theme.js"></script>
+<script src="loader.js"></script><script src="scroll-top.js"></script>
+<script src="animations.js"></script><script src="main.js"></script>
+<script src="notifications.js"></script>
+<script src="timetable.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Today label
+  var el = document.getElementById('att-today-label');
+  if (el) {
+    var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    el.textContent = days[new Date().getDay()] + ', ' +
+      new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short'});
+  }
+});
+
+/* ---- Manual time slot toggle ---- */
+function toggleManualTime() {
+  var wrap   = document.getElementById('manual-time-wrap');
+  var sel    = document.getElementById('tt-time-slot');
+  var btn    = document.getElementById('manual-time-toggle');
+  var isOpen = wrap.style.display !== 'none';
+  if (isOpen) {
+    wrap.style.display = 'none';
+    sel.style.display  = '';
+    btn.textContent    = '?? Enter manually';
+  } else {
+    wrap.style.display = 'block';
+    sel.value          = 'custom';
+    btn.textContent    = '?? Use preset';
+    document.getElementById('tt-time-manual').focus();
+  }
+}
+
+/* Keep dropdown in sync when manual input used */
+function syncManualTime() {
+  document.getElementById('tt-time-slot').value = 'custom';
+}
+
+/* When dropdown changes away from custom, hide manual input */
+function syncTimeInputs() {
+  var sel = document.getElementById('tt-time-slot');
+  if (sel.value === 'custom') {
+    document.getElementById('manual-time-wrap').style.display = 'block';
+    document.getElementById('tt-time-manual').focus();
+  } else {
+    document.getElementById('manual-time-wrap').style.display = 'none';
+    document.getElementById('tt-time-manual').value = '';
+  }
+}
+
+/* Get the final time slot value (manual or preset) */
+function getTimeSlotValue() {
+  var sel    = document.getElementById('tt-time-slot');
+  var manual = document.getElementById('tt-time-manual');
+  if (sel.value === 'custom' || manual.value.trim()) {
+    return manual.value.trim() || sel.value;
+  }
+  return sel.value;
+}
+</script>
+</body>
+</html>

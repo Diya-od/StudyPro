@@ -1,0 +1,528 @@
+/* ============================================
+   COMPONENTS.CSS - Reusable UI Components
+   ============================================ */
+
+/* ---- Timetable Grid ---- */
+.timetable-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(6, 1fr);
+  gap: 1px;
+  background: var(--border-color);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  font-size: var(--font-size-xs);
+}
+
+.timetable-header {
+  background: var(--bg-secondary);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.timetable-header.today {
+  background: rgba(99,102,241,0.2);
+  color: var(--color-primary);
+}
+
+.timetable-time-slot {
+  background: var(--bg-secondary);
+  padding: var(--space-2);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timetable-cell {
+  background: var(--bg-secondary);
+  min-height: 60px;
+  padding: var(--space-1);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.timetable-cell:hover {
+  background: rgba(99,102,241,0.05);
+}
+
+.timetable-cell.has-subject {
+  background: var(--bg-tertiary);
+}
+
+.subject-block {
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-2);
+  height: 100%;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border-left: 3px solid;
+}
+
+.subject-block:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-sm);
+}
+
+.subject-block .subject-name {
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-primary);
+}
+
+.subject-block .subject-room {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ---- Assignment Item ---- */
+.assignment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  transition: var(--transition-base);
+  margin-bottom: var(--space-3);
+}
+
+.assignment-item:hover {
+  border-color: rgba(99,102,241,0.3);
+  transform: translateX(4px);
+}
+
+.assignment-item.completed {
+  opacity: 0.6;
+}
+
+.assignment-item.completed .assignment-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.assignment-item.overdue {
+  border-left: 3px solid var(--color-danger);
+  background: rgba(239,68,68,0.05);
+}
+
+.assignment-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: var(--transition-fast);
+}
+
+.assignment-checkbox:hover {
+  border-color: var(--color-success);
+}
+
+.assignment-checkbox.checked {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: #fff;
+}
+
+.assignment-info { flex: 1; min-width: 0; }
+
+.assignment-title {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.assignment-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.assignment-meta span {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.assignment-actions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* ---- Countdown Timer Card ---- */
+.countdown-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+  transition: var(--transition-base);
+}
+
+.countdown-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.countdown-card.urgent {
+  border-color: rgba(239,68,68,0.4);
+  background: rgba(239,68,68,0.05);
+}
+
+.countdown-card.soon {
+  border-color: rgba(245,158,11,0.4);
+  background: rgba(245,158,11,0.05);
+}
+
+.countdown-card.safe {
+  border-color: rgba(16,185,129,0.4);
+  background: rgba(16,185,129,0.05);
+}
+
+.countdown-display {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  margin-top: var(--space-4);
+}
+
+.countdown-unit {
+  text-align: center;
+  flex: 1;
+  background: var(--bg-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-3) var(--space-2);
+}
+
+.countdown-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.countdown-sep {
+  font-size: var(--font-size-xl);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* ---- Attendance Subject Card ---- */
+.attendance-subject {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  transition: var(--transition-base);
+}
+
+.attendance-subject:hover {
+  border-color: rgba(99,102,241,0.3);
+}
+
+.attendance-subject.danger { border-left: 4px solid var(--color-danger); }
+.attendance-subject.warning { border-left: 4px solid var(--color-warning); }
+.attendance-subject.success { border-left: 4px solid var(--color-success); }
+
+.attendance-percentage {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  font-family: var(--font-heading);
+}
+
+.attendance-percentage.danger  { color: var(--color-danger); }
+.attendance-percentage.warning { color: var(--color-warning); }
+.attendance-percentage.success { color: var(--color-success); }
+
+/* ---- Pomodoro Timer ---- */
+.pomodoro-circle {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+}
+
+.pomodoro-svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.pomodoro-track {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 8;
+}
+
+.pomodoro-progress {
+  fill: none;
+  stroke: url(#pomodoroGradient);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.pomodoro-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pomodoro-time {
+  font-size: 3rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+.pomodoro-mode {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.pomodoro-controls {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.pomodoro-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.pomodoro-btn.play-pause {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: #fff;
+  width: 64px;
+  height: 64px;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+}
+
+.pomodoro-btn.play-pause:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(99,102,241,0.5);
+}
+
+.pomodoro-btn.secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.pomodoro-btn.secondary:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* ---- Note Card ---- */
+.note-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-5);
+  transition: var(--transition-base);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.note-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.note-card-title {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.note-card-body {
+  flex: 1;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.note-card-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* ---- LeetCode Rings ---- */
+.lc-ring-container {
+  display: flex;
+  gap: var(--space-6);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lc-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.lc-ring svg {
+  transform: rotate(-90deg);
+}
+
+.lc-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lc-ring-count {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+.lc-ring-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ---- Habit Grid ---- */
+.habit-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.habit-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  transition: var(--transition-fast);
+}
+
+.habit-row:hover {
+  border-color: rgba(99,102,241,0.3);
+}
+
+.habit-name {
+  flex: 1;
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+}
+
+.habit-days {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.habit-day {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.habit-day.checked {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: #fff;
+}
+
+.habit-day.today {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.habit-streak {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-warning);
+  min-width: 50px;
+  text-align: center;
+}

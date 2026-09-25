@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Study Plan — StudyPro</title>
+  <script>
+    window.__loaderKill = setTimeout(function() {
+      var l = document.getElementById('page-loader');
+      if (l) l.style.display = 'none';
+    }, 2000);
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="components.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <!-- Tailwind CSS (play CDN — scoped inside #react-root) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      prefix: 'tw-',
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#6366F1',
+              secondary: '#8B5CF6',
+              accent: '#06B6D4',
+              success: '#10B981',
+              warning: '#F59E0B',
+              danger: '#EF4444',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    /* Ensure Tailwind utility classes don't fight global.css */
+    #react-root { all: initial; font-family: 'Inter', sans-serif; display: block; }
+    #react-root * { box-sizing: border-box; }
+    /* Animate plan cards */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .plan-card-enter { animation: slideUp 0.35s ease forwards; }
+  </style>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-logo shimmer-text">StudyPro</div>
+  <div class="loader-dots"><span></span><span></span><span></span></div>
+</div>
+
+<div class="app-layout">
+<!-- ===== SIDEBAR ===== -->
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo"><i class="fas fa-graduation-cap"></i></div>
+    <span class="sidebar-brand">StudyPro</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-nav-section">
+      <div class="sidebar-nav-label">Main</div>
+      <ul>
+        <li class="sidebar-nav-item" data-tooltip="Dashboard">
+          <a href="dashboard.html"><i class="fas fa-home"></i><span class="sidebar-nav-label-text">Dashboard</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="Timetable">
+          <a href="timetable.html"><i class="fas fa-calendar-week"></i><span class="sidebar-nav-label-text">Timetable</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="Assignments">
+          <a href="assignments.html"><i class="fas fa-tasks"></i><span class="sidebar-nav-label-text">Assignments</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="Attendance">
+          <a href="attendance.html"><i class="fas fa-user-check"></i><span class="sidebar-nav-label-text">Attendance</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="Exams">
+          <a href="exams.html"><i class="fas fa-file-alt"></i><span class="sidebar-nav-label-text">Exams</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="CGPA">
+          <a href="cgpa.html"><i class="fas fa-award"></i><span class="sidebar-nav-label-text">CGPA</span></a>
+        </li>
+      </ul>
+    </div>
+    <div class="sidebar-nav-section">
+      <div class="sidebar-nav-label">Productivity</div>
+      <ul>
+        <li class="sidebar-nav-item" data-tooltip="Productivity">
+          <a href="productivity.html"><i class="fas fa-fire"></i><span class="sidebar-nav-label-text">Productivity</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="Notes">
+          <a href="notes.html"><i class="fas fa-sticky-note"></i><span class="sidebar-nav-label-text">Notes</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="Analytics">
+          <a href="analytics.html"><i class="fas fa-chart-bar"></i><span class="sidebar-nav-label-text">Analytics</span></a>
+        </li>
+      </ul>
+    </div>
+    <div class="sidebar-nav-section">
+      <div class="sidebar-nav-label">CSE Hub</div>
+      <ul>
+        <li class="sidebar-nav-item" data-tooltip="Coding Hub">
+          <a href="coding-hub.html"><i class="fas fa-code"></i><span class="sidebar-nav-label-text">Coding Hub</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="Calendar">
+          <a href="calendar.html"><i class="fas fa-calendar-alt"></i><span class="sidebar-nav-label-text">Calendar</span></a>
+        </li>
+        <li class="sidebar-nav-item active" data-tooltip="Study Plan">
+          <a href="study-plan.html"><i class="fas fa-brain"></i><span class="sidebar-nav-label-text">Study Plan</span></a>
+        </li>
+        <li class="sidebar-nav-item" data-tooltip="Settings">
+          <a href="settings.html"><i class="fas fa-cog"></i><span class="sidebar-nav-label-text">Settings</span></a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sidebar-avatar-init">AS</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sidebar-user-name">Student</div>
+        <div class="sidebar-user-role" id="sidebar-user-role">CSE Student</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="handleLogout()" title="Logout">
+      <i class="fas fa-sign-out-alt"></i>
+      <span class="sidebar-nav-label-text">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ===== NAVBAR ===== -->
+<header id="navbar">
+  <div class="navbar-left">
+    <button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle sidebar">
+      <i class="fas fa-bars"></i>
+    </button>
+    <span class="navbar-page-title">AI Study Plan</span>
+  </div>
+  <div class="navbar-right">
+    <span class="navbar-greeting" id="greeting-text"></span>
+    <button class="theme-toggle" aria-label="Toggle theme">
+      <i class="fas fa-sun icon-sun"></i>
+      <i class="fas fa-moon icon-moon"></i>
+    </button>
+    <button class="notification-btn" aria-label="Notifications">
+      <i class="fas fa-bell"></i>
+      <span class="notification-dot"></span>
+    </button>
+    <div class="navbar-avatar" id="navbar-avatar">AS</div>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content">
+
+  <!-- Page Hero -->
+  <div class="page-hero" data-aos="fade-up">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+    <div style="position:relative;z-index:1">
+      <h1 class="page-hero-title">
+        <i class="fas fa-brain" style="color:var(--color-secondary)"></i>
+        AI Study Plan Generator
+      </h1>
+      <p class="page-hero-subtitle">
+        Add your subjects, exam dates, and daily study hours — get a personalized, day-by-day study schedule.
+      </p>
+    </div>
+  </div>
+
+  <!-- React mount point -->
+  <div id="react-root" data-aos="fade-up" data-aos-delay="100"></div>
+
+</main>
+</div><!-- /.app-layout -->
+
+
+<!-- ===== SCRIPTS (non-React) ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="localstorage.js"></script>
+<script src="api.js"></script>
+<script src="cloud-sync.js"></script>
+<script src="theme.js"></script>
+<script src="loader.js"></script>
+<script src="scroll-top.js"></script>
+<script src="animations.js"></script>
+<script src="main.js"></script>
+<script src="notifications.js"></script>
+
+<script>
+/* Auth guard */
+(function () {
+  try {
+    var rawSess = localStorage.getItem('sd_session') || sessionStorage.getItem('sd_session');
+    if (!rawSess) { window.location.replace('login.html'); return; }
+    var sess = JSON.parse(rawSess);
+    if (!sess || !sess.userId) {
+      localStorage.removeItem('sd_session');
+      sessionStorage.removeItem('sd_session');
+      window.location.replace('login.html');
+    }
+  } catch(e) {}
+})();
+
+function handleLogout() {
+  try { localStorage.removeItem('sd_session'); sessionStorage.removeItem('sd_session'); } catch(e) {}
+  window.location.replace('login.html');
+}
+
+/* Populate sidebar/navbar from profile */
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    var p = (typeof SD !== 'undefined' && SD.get(SD.KEYS.PROFILE)) || {};
+    var name = p.name || 'Student';
+    var initials = name.split(' ').map(function(n){ return n[0]; }).join('').toUpperCase().slice(0,2) || 'AS';
+    document.getElementById('sidebar-user-name').textContent = name;
+    document.getElementById('sidebar-user-role').textContent = (p.branch || 'CSE') + (p.semester ? ' | Sem ' + p.semester : '');
+    document.getElementById('sidebar-avatar-init').textContent = initials;
+    document.getElementById('navbar-avatar').textContent = initials;
+  } catch(e) {}
+});
+
+/* Expose localStorage exams to React */
+window.getStoredExams = function() {
+  try {
+    if (typeof SD !== 'undefined') return SD.getArray(SD.KEYS.EXAMS) || [];
+  } catch(e) {}
+  return [];
+};
+
+/* Save plan back to localStorage for calendar/analytics integration */
+window.saveStudyPlan = function(plan) {
+  try {
+    if (typeof SD !== 'undefined') SD.set('sd_study_plan', plan);
+    else localStorage.setItem('sd_study_plan', JSON.stringify(plan));
+  } catch(e) {}
+};
+</script>
+
+
+<!-- ===== REACT APP ===== -->
+<script type="text/babel">
+const { useState, useCallback, useMemo, useEffect, useRef } = React;
+
+/* ─── Helpers ───────────────────────────────────────────────── */
+const uid = () => Math.random().toString(36).slice(2, 9);
+const today = () => new Date().toISOString().slice(0, 10);
+
+function addDays(dateStr, n) {
+  const d = new Date(dateStr);
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function daysBetween(a, b) {
+  const ms = new Date(b) - new Date(a);
+  return Math.max(0, Math.ceil(ms / 86400000));
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+const PRIORITY_LABELS = { high: 'High', medium: 'Medium', low: 'Low' };
+const DIFFICULTY_LABELS = { hard: 'Hard', medium: 'Medium', easy: 'Easy' };
+
+/* ─── Core algorithm ────────────────────────────────────────── */
+/**
+ * Generates a study plan from subjects and available hours per day.
+ * Strategy:
+ *  1. Sort subjects by exam date (earliest first).
+ *  2. Allocate more daily time to harder/higher-priority subjects.
+ *  3. Walk forward day-by-day from today up to the last exam date.
+ *  4. Each day assign sessions until daily hours are exhausted.
+ *  5. Subjects with past exams are excluded.
+ */
+function generatePlan(subjects, dailyHours) {
+  if (!subjects.length || dailyHours <= 0) return [];
+
+  const todayStr = today();
+
+  // Filter out subjects whose exam date has already passed
+  const active = subjects.filter(s => !s.examDate || s.examDate >= todayStr);
+  if (!active.length) return [];
+
+  // Latest exam date sets the planning horizon
+  const dates = active.map(s => s.examDate).filter(Boolean).sort();
+  const endDate = dates[dates.length - 1] || addDays(todayStr, 14);
+
+  // Weight: difficulty + priority → relative hours per day
+  const diffWeight = { hard: 3, medium: 2, easy: 1 };
+  const prioWeight = { high: 3, medium: 2, low: 1 };
+  const totalWeight = active.reduce((sum, s) => {
+    return sum + (diffWeight[s.difficulty] || 2) + (prioWeight[s.priority] || 2);
+  }, 0);
+
+  // Build daily plan
+  const plan = [];
+  let cursor = todayStr;
+  let dayIndex = 0;
+
+  while (cursor <= endDate) {
+    const daySubjects = [];
+    let remaining = dailyHours * 60; // minutes
+
+    // Which subjects are still relevant today? (exam date >= cursor)
+    const relevantToday = active.filter(s => !s.examDate || s.examDate >= cursor);
+    if (!relevantToday.length) break;
+
+    const dayWeight = relevantToday.reduce((sum, s) => {
+      return sum + (diffWeight[s.difficulty] || 2) + (prioWeight[s.priority] || 2);
+    }, 0);
+
+    // Give each relevant subject proportional time, minimum 30 min
+    relevantToday.forEach(s => {
+      const w = (diffWeight[s.difficulty] || 2) + (prioWeight[s.priority] || 2);
+      const rawMins = Math.round((w / dayWeight) * dailyHours * 60);
+      const mins = Math.max(30, Math.round(rawMins / 30) * 30); // round to 30-min slots
+      const hrs = (mins / 60).toFixed(1);
+      const daysLeft = s.examDate ? daysBetween(cursor, s.examDate) : null;
+
+      daySubjects.push({
+        subjectId: s.id,
+        name: s.name,
+        minutes: mins,
+        hours: parseFloat(hrs),
+        difficulty: s.difficulty,
+        priority: s.priority,
+        examDate: s.examDate,
+        daysToExam: daysLeft,
+        topics: s.topics,
+      });
+    });
+
+    // Detect exams happening today
+    const examsToday = active.filter(s => s.examDate === cursor);
+
+    plan.push({
+      id: uid(),
+      date: cursor,
+      dayLabel: formatDate(cursor),
+      dayIndex: dayIndex + 1,
+      sessions: daySubjects,
+      totalHours: daySubjects.reduce((s, x) => s + x.hours, 0),
+      examsToday,
+      isToday: cursor === todayStr,
+    });
+
+    cursor = addDays(cursor, 1);
+    dayIndex++;
+  }
+
+  return plan;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SUB-COMPONENTS
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Badge ── */
+function Badge({ variant = 'primary', children }) {
+  const styles = {
+    primary:  'tw-bg-indigo-500/20 tw-text-indigo-400 tw-border tw-border-indigo-500/30',
+    secondary:'tw-bg-violet-500/20 tw-text-violet-400 tw-border tw-border-violet-500/30',
+    success:  'tw-bg-emerald-500/20 tw-text-emerald-400 tw-border tw-border-emerald-500/30',
+    warning:  'tw-bg-amber-500/20 tw-text-amber-400 tw-border tw-border-amber-500/30',
+    danger:   'tw-bg-red-500/20 tw-text-red-400 tw-border tw-border-red-500/30',
+    accent:   'tw-bg-cyan-500/20 tw-text-cyan-400 tw-border tw-border-cyan-500/30',
+    muted:    'tw-bg-slate-500/20 tw-text-slate-400 tw-border tw-border-slate-500/30',
+  };
+  return (
+    <span className={`tw-inline-flex tw-items-center tw-gap-1 tw-px-2 tw-py-0.5 tw-rounded-full tw-text-xs tw-font-semibold tw-uppercase tw-tracking-wide ${styles[variant]}`}>
+      {children}
+    </span>
+  );
+}
+
+/* ── Progress bar ── */
+function ProgressBar({ value, max, colorClass = 'tw-bg-gradient-to-r tw-from-indigo-500 tw-to-cyan-400' }) {
+  const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
+  return (
+    <div className="tw-w-full tw-bg-slate-700/50 tw-rounded-full tw-h-2 tw-overflow-hidden">
+      <div
+        className={`tw-h-full tw-rounded-full tw-transition-all tw-duration-700 ${colorClass}`}
+        style={{ width: `${pct}%` }}
+        role="progressbar"
+        aria-valuenow={pct}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      />
+    </div>
+  );
+}
+
+/* ── SubjectForm — add / edit a subject ── */
+function SubjectForm({ onAdd, editingSubject, onEditDone, storedExams }) {
+  const blank = {
+    name: '', examDate: '', dailyHours: '', priority: 'medium',
+    difficulty: 'medium', topics: '',
+  };
+  const [form, setForm] = useState(editingSubject ? {
+    ...editingSubject,
+    topics: editingSubject.topics || '',
+  } : blank);
+
+  useEffect(() => {
+    setForm(editingSubject ? { ...editingSubject, topics: editingSubject.topics || '' } : blank);
+  }, [editingSubject]);
+
+  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (!form.name.trim()) return;
+    const subject = {
+      id: editingSubject?.id || uid(),
+      name: form.name.trim(),
+      examDate: form.examDate,
+      priority: form.priority,
+      difficulty: form.difficulty,
+      topics: form.topics.trim(),
+    };
+    if (editingSubject) { onEditDone(subject); }
+    else { onAdd(subject); setForm(blank); }
+  };
+
+  const inputCls = "tw-w-full tw-bg-slate-800/60 tw-border tw-border-slate-600/50 tw-rounded-xl tw-px-3 tw-py-2 tw-text-sm tw-text-slate-100 tw-outline-none focus:tw-border-indigo-500 focus:tw-ring-2 focus:tw-ring-indigo-500/20 tw-transition-all tw-placeholder-slate-500";
+  const selectCls = inputCls + " tw-cursor-pointer";
+
+  return (
+    <form onSubmit={submit} className="tw-space-y-4">
+      <div className="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 tw-gap-4">
+        {/* Subject name */}
+        <div className="tw-space-y-1 sm:tw-col-span-2">
+          <label className="tw-text-xs tw-font-semibold tw-text-slate-400 tw-uppercase tw-tracking-wide">
+            Subject Name <span className="tw-text-red-400">*</span>
+          </label>
+          <input
+            className={inputCls}
+            type="text"
+            placeholder="e.g. Operating Systems"
+            value={form.name}
+            onChange={e => set('name', e.target.value)}
+            required
+          />
+        </div>
+
+        {/* Exam date — prefill from storedExams dropdown */}
+        <div className="tw-space-y-1">
+          <label className="tw-text-xs tw-font-semibold tw-text-slate-400 tw-uppercase tw-tracking-wide">
+            Exam Date
+          </label>
+          <input
+            className={inputCls}
+            type="date"
+            value={form.examDate}
+            onChange={e => set('examDate', e.target.value)}
+          />
+          {storedExams.length > 0 && (
+            <select
+              className={selectCls + " tw-mt-1 tw-text-slate-400"}
+              value=""
+              onChange={e => {
+                if (e.target.value) set('examDate', e.target.value);
+              }}
+            >
+              <option value="">← Import from Exams page</option>
+              {storedExams.map(ex => (
+                <option key={ex.id || ex.name} value={ex.date}>
+                  {ex.name || ex.subject} — {formatDate(ex.date)}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        {/* Priority */}
+        <div className="tw-space-y-1">
+          <label className="tw-text-xs tw-font-semibold tw-text-slate-400 tw-uppercase tw-tracking-wide">Priority</label>
+          <select className={selectCls} value={form.priority} onChange={e => set('priority', e.target.value)}>
+            <option value="high">🔴 High</option>
+            <option value="medium">🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+        </div>
+
+        {/* Difficulty */}
+        <div className="tw-space-y-1">
+          <label className="tw-text-xs tw-font-semibold tw-text-slate-400 tw-uppercase tw-tracking-wide">Difficulty</label>
+          <select className={selectCls} value={form.difficulty} onChange={e => set('difficulty', e.target.value)}>
+            <option value="hard">🔥 Hard</option>
+            <option value="medium">⚡ Medium</option>
+            <option value="easy">✅ Easy</option>
+          </select>
+        </div>
+
+        {/* Topics */}
+        <div className="tw-space-y-1 sm:tw-col-span-2">
+          <label className="tw-text-xs tw-font-semibold tw-text-slate-400 tw-uppercase tw-tracking-wide">
+            Key Topics <span className="tw-text-slate-500 tw-font-normal tw-normal-case">(comma-separated)</span>
+          </label>
+          <input
+            className={inputCls}
+            type="text"
+            placeholder="e.g. Process Scheduling, Memory Management, Deadlocks"
+            value={form.topics}
+            onChange={e => set('topics', e.target.value)}
+          />
+        </div>
+      </div>
+
+      <div className="tw-flex tw-gap-3 tw-justify-end tw-pt-2">
+        {editingSubject && (
+          <button type="button" onClick={onEditDone}
+            className="tw-px-4 tw-py-2 tw-rounded-xl tw-text-sm tw-font-semibold tw-bg-slate-700 tw-text-slate-300 hover:tw-bg-slate-600 tw-transition-colors">
+            Cancel
+          </button>
+        )}
+        <button type="submit"
+          className="tw-px-5 tw-py-2 tw-rounded-xl tw-text-sm tw-font-semibold tw-text-white tw-bg-gradient-to-r tw-from-indigo-500 tw-to-violet-500 hover:tw-from-indigo-600 hover:tw-to-violet-600 tw-shadow-lg tw-shadow-indigo-500/25 tw-transition-all hover:tw-scale-105 active:tw-scale-95">
+          <i className={`fas ${editingSubject ? 'fa-save' : 'fa-plus'} tw-mr-1.5`}></i>
+          {editingSubject ? 'Save Changes' : 'Add Subject'}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/* ── SubjectCard — displays a single subject chip ── */
+function SubjectCard({ subject, onEdit, onRemove }) {
+  const diffColors = { hard: 'danger', medium: 'warning', easy: 'success' };
+  const prioColors = { high: 'danger', medium: 'warning', low: 'success' };
+  const topicList = subject.topics
+    ? subject.topics.split(',').map(t => t.trim()).filter(Boolean).slice(0, 4)
+    : [];
+
+  return (
+    <div className="tw-bg-slate-800/70 tw-border tw-border-slate-700/60 tw-rounded-2xl tw-p-4 tw-flex tw-flex-col tw-gap-3 hover:tw-border-indigo-500/50 hover:tw-shadow-lg hover:tw-shadow-indigo-500/10 tw-transition-all tw-group">
+      {/* Header row */}
+      <div className="tw-flex tw-items-start tw-justify-between tw-gap-2">
+        <div className="tw-flex tw-items-center tw-gap-2 tw-min-w-0">
+          <div className="tw-w-8 tw-h-8 tw-rounded-lg tw-bg-gradient-to-br tw-from-indigo-500 tw-to-violet-500 tw-flex tw-items-center tw-justify-center tw-text-white tw-font-bold tw-text-sm tw-shrink-0">
+            {subject.name.charAt(0).toUpperCase()}
+          </div>
+          <span className="tw-font-semibold tw-text-slate-100 tw-text-sm tw-truncate">{subject.name}</span>
+        </div>
+        <div className="tw-flex tw-gap-1 tw-shrink-0 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity">
+          <button onClick={() => onEdit(subject)} title="Edit subject"
+            className="tw-w-7 tw-h-7 tw-rounded-lg tw-bg-slate-700 hover:tw-bg-indigo-600 tw-text-slate-400 hover:tw-text-white tw-flex tw-items-center tw-justify-center tw-transition-colors">
+            <i className="fas fa-pen tw-text-xs"></i>
+          </button>
+          <button onClick={() => onRemove(subject.id)} title="Remove subject"
+            className="tw-w-7 tw-h-7 tw-rounded-lg tw-bg-slate-700 hover:tw-bg-red-600 tw-text-slate-400 hover:tw-text-white tw-flex tw-items-center tw-justify-center tw-transition-colors">
+            <i className="fas fa-trash tw-text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      {/* Badges */}
+      <div className="tw-flex tw-flex-wrap tw-gap-1.5">
+        <Badge variant={prioColors[subject.priority]}>{PRIORITY_LABELS[subject.priority]} Priority</Badge>
+        <Badge variant={diffColors[subject.difficulty]}>{DIFFICULTY_LABELS[subject.difficulty]}</Badge>
+        {subject.examDate && (
+          <Badge variant="accent">
+            <i className="fas fa-calendar-day"></i> {formatDate(subject.examDate)}
+          </Badge>
+        )}
+      </div>
+
+      {/* Topics */}
+      {topicList.length > 0 && (
+        <div className="tw-flex tw-flex-wrap tw-gap-1">
+          {topicList.map((t, i) => (
+            <span key={i} className="tw-text-xs tw-bg-slate-700/60 tw-text-slate-400 tw-px-2 tw-py-0.5 tw-rounded-full">{t}</span>
+          ))}
+          {subject.topics.split(',').filter(Boolean).length > 4 && (
+            <span className="tw-text-xs tw-text-slate-500 tw-px-2 tw-py-0.5">+{subject.topics.split(',').filter(Boolean).length - 4} more</span>
+          )}
+        </div>
+      )}
+
+      {/* Days to exam */}
+      {subject.examDate && (
+        <div className="tw-mt-1">
+          {(() => {
+            const d = daysBetween(today(), subject.examDate);
+            const pct = Math.min(100, Math.max(0, 100 - (d / 30) * 100));
+            const barColor = d <= 3 ? 'tw-bg-red-500' : d <= 7 ? 'tw-bg-amber-500' : 'tw-bg-gradient-to-r tw-from-indigo-500 tw-to-cyan-400';
+            return (
+              <>
+                <div className="tw-flex tw-justify-between tw-text-xs tw-text-slate-500 tw-mb-1">
+                  <span>Exam countdown</span>
+                  <span className={d <= 3 ? 'tw-text-red-400 tw-font-semibold' : d <= 7 ? 'tw-text-amber-400 tw-font-semibold' : 'tw-text-slate-400'}>
+                    {d === 0 ? '🚨 Today!' : d === 1 ? '⚠️ Tomorrow' : `${d} days left`}
+                  </span>
+                </div>
+                <ProgressBar value={pct} max={100} colorClass={barColor} />
+              </>
+            );
+          })()}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ── SessionPill — a single study session block in the day card ── */
+function SessionPill({ session }) {
+  const diffBg = { hard: 'tw-border-red-500/40 tw-bg-red-500/5', medium: 'tw-border-amber-500/40 tw-bg-amber-500/5', easy: 'tw-border-emerald-500/40 tw-bg-emerald-500/5' };
+  const diffIcon = { hard: '🔥', medium: '⚡', easy: '✅' };
+  const topics = session.topics ? session.topics.split(',').map(t => t.trim()).filter(Boolean).slice(0, 3) : [];
+  const urgentTag = session.daysToExam !== null && session.daysToExam <= 3;
+
+  return (
+    <div className={`tw-border tw-rounded-xl tw-p-3 tw-flex tw-flex-col tw-gap-1.5 ${diffBg[session.difficulty] || 'tw-border-slate-700/40 tw-bg-slate-800/30'}`}>
+      <div className="tw-flex tw-items-center tw-justify-between tw-gap-2">
+        <div className="tw-flex tw-items-center tw-gap-2 tw-min-w-0">
+          <span className="tw-text-base">{diffIcon[session.difficulty] || '📚'}</span>
+          <span className="tw-text-sm tw-font-semibold tw-text-slate-100 tw-truncate">{session.name}</span>
+          {urgentTag && <span className="tw-text-xs tw-text-red-400 tw-font-bold tw-shrink-0">URGENT</span>}
+        </div>
+        <span className="tw-shrink-0 tw-text-sm tw-font-bold tw-text-indigo-400 tw-bg-indigo-500/15 tw-px-2 tw-py-0.5 tw-rounded-lg">
+          {session.hours}h
+        </span>
+      </div>
+      {topics.length > 0 && (
+        <div className="tw-flex tw-flex-wrap tw-gap-1 tw-pl-7">
+          {topics.map((t, i) => (
+            <span key={i} className="tw-text-xs tw-text-slate-500 tw-bg-slate-700/50 tw-px-2 tw-py-0.5 tw-rounded-full">{t}</span>
+          ))}
+        </div>
+      )}
+      {session.daysToExam !== null && (
+        <p className="tw-text-xs tw-text-slate-500 tw-pl-7 tw-mt-0.5">
+          Exam in {session.daysToExam === 0 ? 'today' : session.daysToExam === 1 ? '1 day' : `${session.daysToExam} days`}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ── PlanDayCard — one day in the generated plan ── */
+function PlanDayCard({ day, index }) {
+  const [expanded, setExpanded] = useState(index < 3);
+
+  const urgency = day.sessions.some(s => s.daysToExam !== null && s.daysToExam <= 3)
+    ? 'tw-border-red-500/40 tw-shadow-red-500/10'
+    : day.sessions.some(s => s.daysToExam !== null && s.daysToExam <= 7)
+      ? 'tw-border-amber-500/30 tw-shadow-amber-500/10'
+      : 'tw-border-slate-700/50 tw-shadow-slate-900/20';
+
+  return (
+    <div className={`plan-card-enter tw-bg-slate-800/60 tw-border tw-rounded-2xl tw-overflow-hidden tw-shadow-md ${urgency} ${day.isToday ? 'tw-ring-2 tw-ring-indigo-500/50' : ''}`}
+      style={{ animationDelay: `${index * 40}ms` }}>
+
+      {/* Day header — always visible, click to expand */}
+      <button
+        className="tw-w-full tw-flex tw-items-center tw-justify-between tw-gap-4 tw-px-5 tw-py-4 tw-text-left hover:tw-bg-slate-700/30 tw-transition-colors"
+        onClick={() => setExpanded(e => !e)}
+        aria-expanded={expanded}
+      >
+        <div className="tw-flex tw-items-center tw-gap-3">
+          {/* Day number circle */}
+          <div className={`tw-w-9 tw-h-9 tw-rounded-xl tw-flex tw-items-center tw-justify-center tw-text-sm tw-font-bold tw-shrink-0
+            ${day.isToday ? 'tw-bg-indigo-500 tw-text-white' : 'tw-bg-slate-700 tw-text-slate-300'}`}>
+            {day.dayIndex}
+          </div>
+          <div>
+            <div className="tw-flex tw-items-center tw-gap-2">
+              <span className="tw-font-semibold tw-text-slate-100">{day.dayLabel}</span>
+              {day.isToday && <Badge variant="primary">Today</Badge>}
+              {day.examsToday.length > 0 && <Badge variant="danger">📝 Exam Day</Badge>}
+            </div>
+            <p className="tw-text-xs tw-text-slate-500 tw-mt-0.5">
+              {day.sessions.length} subject{day.sessions.length !== 1 ? 's' : ''} · {day.totalHours.toFixed(1)}h total
+            </p>
+          </div>
+        </div>
+
+        {/* Mini subject tags + expand icon */}
+        <div className="tw-flex tw-items-center tw-gap-2 tw-shrink-0">
+          <div className="tw-hidden sm:tw-flex tw-gap-1 tw-flex-wrap tw-justify-end tw-max-w-xs">
+            {day.sessions.slice(0, 3).map(s => (
+              <span key={s.subjectId}
+                className="tw-text-xs tw-bg-indigo-500/15 tw-text-indigo-400 tw-px-2 tw-py-0.5 tw-rounded-full tw-truncate tw-max-w-[100px]">
+                {s.name}
+              </span>
+            ))}
+          </div>
+          <i className={`fas fa-chevron-${expanded ? 'up' : 'down'} tw-text-slate-500 tw-text-xs tw-transition-transform`}></i>
+        </div>
+      </button>
+
+      {/* Expanded sessions */}
+      {expanded && (
+        <div className="tw-px-5 tw-pb-5 tw-space-y-2.5 tw-border-t tw-border-slate-700/40 tw-pt-4">
+          {day.examsToday.length > 0 && (
+            <div className="tw-flex tw-items-center tw-gap-2 tw-bg-red-500/10 tw-border tw-border-red-500/30 tw-rounded-xl tw-px-4 tw-py-2.5 tw-mb-3">
+              <span className="tw-text-lg">📝</span>
+              <div>
+                <p className="tw-text-sm tw-font-semibold tw-text-red-300">Exam Day!</p>
+                <p className="tw-text-xs tw-text-red-400/80">
+                  {day.examsToday.map(e => e.name || e.subject).join(' · ')} — Focus on revision only.
+                </p>
+              </div>
+            </div>
+          )}
+          {day.sessions.map(s => <SessionPill key={s.subjectId} session={s} />)}
+
+          {/* Daily total bar */}
+          <div className="tw-pt-2 tw-border-t tw-border-slate-700/30 tw-space-y-1">
+            <div className="tw-flex tw-justify-between tw-text-xs tw-text-slate-500">
+              <span>Daily study load</span>
+              <span className="tw-font-semibold tw-text-slate-400">{day.totalHours.toFixed(1)}h</span>
+            </div>
+            <ProgressBar value={day.totalHours} max={12} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ── StudyPlanOutput — summary stats + list of day cards ── */
+function StudyPlanOutput({ plan, subjects, dailyHours, onReset }) {
+  const totalDays = plan.length;
+  const totalHours = plan.reduce((s, d) => s + d.totalHours, 0);
+  const subjectMap = {};
+  plan.forEach(day => {
+    day.sessions.forEach(s => {
+      if (!subjectMap[s.name]) subjectMap[s.name] = 0;
+      subjectMap[s.name] += s.hours;
+    });
+  });
+
+  const [filter, setFilter] = useState('all');
+  const filtered = useMemo(() => {
+    if (filter === 'today') return plan.filter(d => d.isToday);
+    if (filter === 'week') return plan.slice(0, 7);
+    if (filter === 'exam') return plan.filter(d => d.examsToday.length > 0);
+    return plan;
+  }, [plan, filter]);
+
+  const handleExport = () => {
+    const lines = [`# StudyPro — Personalized Study Plan`, `Generated: ${new Date().toLocaleDateString('en-IN')}`, `Daily Hours: ${dailyHours}h | Subjects: ${subjects.length} | Plan Duration: ${totalDays} days`, ``];
+    plan.forEach(day => {
+      lines.push(`## Day ${day.dayIndex} — ${day.dayLabel}`);
+      day.sessions.forEach(s => lines.push(`  • ${s.name}: ${s.hours}h${s.topics ? ' [' + s.topics + ']' : ''}`));
+      lines.push('');
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'study-plan.txt'; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="tw-space-y-6">
+      {/* Summary stats */}
+      <div className="tw-grid tw-grid-cols-2 sm:tw-grid-cols-4 tw-gap-4">
+        {[
+          { icon: '📅', label: 'Plan Days', value: totalDays, color: 'tw-text-indigo-400' },
+          { icon: '⏱️', label: 'Total Hours', value: `${totalHours.toFixed(0)}h`, color: 'tw-text-cyan-400' },
+          { icon: '📚', label: 'Subjects', value: subjects.length, color: 'tw-text-violet-400' },
+          { icon: '🏆', label: 'Daily Load', value: `${dailyHours}h/day`, color: 'tw-text-amber-400' },
+        ].map(stat => (
+          <div key={stat.label} className="tw-bg-slate-800/60 tw-border tw-border-slate-700/50 tw-rounded-2xl tw-p-4 tw-text-center">
+            <div className="tw-text-2xl tw-mb-1">{stat.icon}</div>
+            <div className={`tw-text-xl tw-font-bold ${stat.color}`}>{stat.value}</div>
+            <div className="tw-text-xs tw-text-slate-500 tw-mt-0.5">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Per-subject hours breakdown */}
+      <div className="tw-bg-slate-800/60 tw-border tw-border-slate-700/50 tw-rounded-2xl tw-p-5">
+        <h3 className="tw-text-sm tw-font-semibold tw-text-slate-300 tw-mb-4 tw-flex tw-items-center tw-gap-2">
+          <i className="fas fa-chart-bar tw-text-indigo-400"></i> Hours per Subject
+        </h3>
+        <div className="tw-space-y-3">
+          {Object.entries(subjectMap).sort((a,b) => b[1]-a[1]).map(([name, hrs]) => (
+            <div key={name}>
+              <div className="tw-flex tw-justify-between tw-text-xs tw-text-slate-400 tw-mb-1">
+                <span className="tw-font-medium">{name}</span>
+                <span>{hrs.toFixed(1)}h</span>
+              </div>
+              <ProgressBar value={hrs} max={Math.max(...Object.values(subjectMap))} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Filters + action row */}
+      <div className="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-3">
+        <div className="tw-flex tw-gap-2 tw-flex-wrap">
+          {[['all','All Days'],['today','Today'],['week','This Week'],['exam','Exam Days']].map(([k,l]) => (
+            <button key={k} onClick={() => setFilter(k)}
+              className={`tw-px-3 tw-py-1.5 tw-rounded-xl tw-text-xs tw-font-semibold tw-transition-all
+                ${filter===k ? 'tw-bg-indigo-500 tw-text-white tw-shadow-lg tw-shadow-indigo-500/25' : 'tw-bg-slate-700/60 tw-text-slate-400 hover:tw-bg-slate-700'}`}>
+              {l}
+            </button>
+          ))}
+        </div>
+        <div className="tw-flex tw-gap-2">
+          <button onClick={handleExport}
+            className="tw-flex tw-items-center tw-gap-1.5 tw-px-3 tw-py-1.5 tw-rounded-xl tw-text-xs tw-font-semibold tw-bg-emerald-600/20 tw-text-emerald-400 tw-border tw-border-emerald-600/30 hover:tw-bg-emerald-600/30 tw-transition-colors">
+            <i className="fas fa-download"></i> Export Plan
+          </button>
+          <button onClick={onReset}
+            className="tw-flex tw-items-center tw-gap-1.5 tw-px-3 tw-py-1.5 tw-rounded-xl tw-text-xs tw-font-semibold tw-bg-slate-700/60 tw-text-slate-400 hover:tw-bg-slate-700 tw-transition-colors">
+            <i className="fas fa-redo"></i> New Plan
+          </button>
+        </div>
+      </div>
+
+      {/* Day cards */}
+      <div className="tw-space-y-3">
+        {filtered.length === 0
+          ? <p className="tw-text-center tw-text-slate-500 tw-py-8">No days match this filter.</p>
+          : filtered.map((day, i) => <PlanDayCard key={day.id} day={day} index={i} />)
+        }
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ROOT COMPONENT — StudyPlanApp
+═══════════════════════════════════════════════════════════════ */
+function StudyPlanApp() {
+  const [subjects, setSubjects] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('sp_subjects') || '[]'); } catch { return []; }
+  });
+  const [dailyHours, setDailyHours] = useState(() => {
+    return parseFloat(localStorage.getItem('sp_dailyHours') || '6');
+  });
+  const [plan, setPlan] = useState(null);
+  const [editingSubject, setEditingSubject] = useState(null);
+  const [storedExams] = useState(() => {
+    try { return window.getStoredExams ? window.getStoredExams() : []; } catch { return []; }
+  });
+  const [toast, setToast] = useState(null);
+  const toastTimer = useRef(null);
+  const planRef = useRef(null);
+
+  /* Persist subjects & hours */
+  useEffect(() => {
+    localStorage.setItem('sp_subjects', JSON.stringify(subjects));
+  }, [subjects]);
+  useEffect(() => {
+    localStorage.setItem('sp_dailyHours', String(dailyHours));
+  }, [dailyHours]);
+
+  const showToast = (msg, type = 'success') => {
+    setToast({ msg, type });
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 3000);
+  };
+
+  const addSubject = useCallback((s) => {
+    setSubjects(prev => [...prev, s]);
+    showToast(`"${s.name}" added!`);
+  }, []);
+
+  const removeSubject = useCallback((id) => {
+    setSubjects(prev => prev.filter(s => s.id !== id));
+  }, []);
+
+  const startEdit = useCallback((s) => setEditingSubject(s), []);
+  const finishEdit = useCallback((updated) => {
+    if (updated) {
+      setSubjects(prev => prev.map(s => s.id === updated.id ? updated : s));
+      showToast(`"${updated.name}" updated!`);
+    }
+    setEditingSubject(null);
+  }, []);
+
+  const handleGenerate = () => {
+    if (!subjects.length) { showToast('Add at least one subject first.', 'error'); return; }
+    if (dailyHours < 0.5) { showToast('Daily hours must be at least 0.5h.', 'error'); return; }
+    const generated = generatePlan(subjects, dailyHours);
+    if (!generated.length) { showToast('No upcoming exam dates found — add exam dates to subjects.', 'error'); return; }
+    setPlan(generated);
+    if (window.saveStudyPlan) window.saveStudyPlan(generated);
+    setTimeout(() => planRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    showToast(`Plan generated! ${generated.length} days of study ahead. 🚀`);
+  };
+
+  const toastColors = { success: 'tw-bg-emerald-500/20 tw-border-emerald-500/50 tw-text-emerald-300', error: 'tw-bg-red-500/20 tw-border-red-500/50 tw-text-red-300', info: 'tw-bg-indigo-500/20 tw-border-indigo-500/50 tw-text-indigo-300' };
+
+  return (
+    <div className="tw-min-h-screen tw-text-slate-100" style={{ fontFamily: 'Inter, sans-serif' }}>
+
+      {/* Toast */}
+      {toast && (
+        <div className={`tw-fixed tw-bottom-6 tw-left-1/2 tw--translate-x-1/2 tw-z-50 tw-px-5 tw-py-3 tw-rounded-xl tw-border tw-text-sm tw-font-medium tw-shadow-xl tw-backdrop-blur-sm tw-transition-all ${toastColors[toast.type] || toastColors.info}`}
+          style={{ animation: 'slideUp 0.3s ease' }}>
+          {toast.type === 'success' ? '✅ ' : toast.type === 'error' ? '❌ ' : 'ℹ️ '}{toast.msg}
+        </div>
+      )}
+
+      <div className="tw-max-w-5xl tw-mx-auto tw-px-4 tw-py-6 tw-space-y-8">
+
+        {/* ── Section 1: Configure ── */}
+        {!plan && (
+          <div className="tw-grid tw-grid-cols-1 lg:tw-grid-cols-2 tw-gap-6">
+
+            {/* Add subject panel */}
+            <div className="tw-bg-slate-800/70 tw-border tw-border-slate-700/60 tw-rounded-2xl tw-p-6 tw-shadow-xl">
+              <h2 className="tw-text-base tw-font-bold tw-text-slate-100 tw-flex tw-items-center tw-gap-2 tw-mb-5">
+                <span className="tw-w-7 tw-h-7 tw-rounded-lg tw-bg-indigo-500/20 tw-flex tw-items-center tw-justify-center tw-text-indigo-400 tw-text-sm">
+                  <i className="fas fa-book-open"></i>
+                </span>
+                {editingSubject ? `Editing: ${editingSubject.name}` : 'Add a Subject'}
+              </h2>
+              <SubjectForm
+                onAdd={addSubject}
+                editingSubject={editingSubject}
+                onEditDone={finishEdit}
+                storedExams={storedExams}
+              />
+            </div>
+
+            {/* Settings + subject list panel */}
+            <div className="tw-space-y-5">
+
+              {/* Daily hours */}
+              <div className="tw-bg-slate-800/70 tw-border tw-border-slate-700/60 tw-rounded-2xl tw-p-5">
+                <h2 className="tw-text-base tw-font-bold tw-text-slate-100 tw-flex tw-items-center tw-gap-2 tw-mb-4">
+                  <span className="tw-w-7 tw-h-7 tw-rounded-lg tw-bg-cyan-500/20 tw-flex tw-items-center tw-justify-center tw-text-cyan-400 tw-text-sm">
+                    <i className="fas fa-clock"></i>
+                  </span>
+                  Daily Study Hours
+                </h2>
+                <div className="tw-flex tw-items-center tw-gap-4">
+                  <input
+                    type="range" min={0.5} max={14} step={0.5} value={dailyHours}
+                    onChange={e => setDailyHours(parseFloat(e.target.value))}
+                    className="tw-flex-1 tw-accent-indigo-500"
+                    style={{ accentColor: '#6366F1' }}
+                    aria-label="Daily study hours"
+                  />
+                  <span className="tw-text-2xl tw-font-bold tw-text-indigo-400 tw-min-w-[3rem] tw-text-right">
+                    {dailyHours}h
+                  </span>
+                </div>
+                <div className="tw-flex tw-justify-between tw-text-xs tw-text-slate-600 tw-mt-1 tw-px-1">
+                  <span>0.5h</span><span>7h</span><span>14h</span>
+                </div>
+                <p className="tw-text-xs tw-text-slate-500 tw-mt-2">
+                  {dailyHours <= 3 ? '😌 Relaxed schedule — great for maintenance mode.' :
+                   dailyHours <= 6 ? '⚡ Balanced — solid daily progress.' :
+                   dailyHours <= 9 ? '🔥 Intensive — ideal before exams.' :
+                   '🚀 Marathon mode — make sure to take breaks!'}
+                </p>
+              </div>
+
+              {/* Subjects list */}
+              {subjects.length > 0 ? (
+                <div className="tw-space-y-3">
+                  <h3 className="tw-text-sm tw-font-semibold tw-text-slate-400 tw-flex tw-items-center tw-gap-2">
+                    <i className="fas fa-list tw-text-violet-400"></i>
+                    {subjects.length} Subject{subjects.length !== 1 ? 's' : ''} Added
+                  </h3>
+                  <div className="tw-space-y-3 tw-max-h-72 tw-overflow-y-auto tw-pr-1">
+                    {subjects.map(s => (
+                      <SubjectCard key={s.id} subject={s} onEdit={startEdit} onRemove={removeSubject} />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="tw-text-center tw-py-8 tw-text-slate-500">
+                  <i className="fas fa-books tw-text-3xl tw-mb-3 tw-block tw-opacity-30"></i>
+                  <p className="tw-text-sm">No subjects yet. Add one using the form.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* ── Generate Button ── */}
+        {!plan && subjects.length > 0 && (
+          <div className="tw-text-center">
+            <button onClick={handleGenerate}
+              className="tw-px-8 tw-py-4 tw-rounded-2xl tw-text-base tw-font-bold tw-text-white tw-bg-gradient-to-r tw-from-indigo-500 tw-via-violet-500 tw-to-cyan-500 hover:tw-from-indigo-600 hover:tw-via-violet-600 hover:tw-to-cyan-600 tw-shadow-2xl tw-shadow-indigo-500/30 hover:tw-shadow-indigo-500/50 tw-transition-all hover:tw-scale-105 active:tw-scale-95">
+              <i className="fas fa-magic tw-mr-2"></i>
+              Generate My Study Plan
+            </button>
+            <p className="tw-text-xs tw-text-slate-500 tw-mt-2">
+              Builds a day-by-day plan from today until your last exam.
+            </p>
+          </div>
+        )}
+
+        {/* ── No subjects tip ── */}
+        {!plan && subjects.length === 0 && (
+          <div className="tw-bg-indigo-500/5 tw-border tw-border-indigo-500/20 tw-rounded-2xl tw-p-5 tw-text-center">
+            <p className="tw-text-sm tw-text-slate-400">
+              <i className="fas fa-lightbulb tw-text-amber-400 tw-mr-2"></i>
+              Tip: Subjects with earlier exam dates get higher daily priority.
+              {storedExams.length > 0 && ' Your saved exams are available to import.'}
+            </p>
+          </div>
+        )}
+
+        {/* ── Plan output ── */}
+        {plan && (
+          <div ref={planRef}>
+            <StudyPlanOutput
+              plan={plan}
+              subjects={subjects}
+              dailyHours={dailyHours}
+              onReset={() => setPlan(null)}
+            />
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}
+
+/* ── Mount ── */
+const root = ReactDOM.createRoot(document.getElementById('react-root'));
+root.render(<StudyPlanApp />);
+</script>
+
+</body>
+</html>

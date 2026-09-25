@@ -1,0 +1,145 @@
+/* ============================================
+   THEMES.CSS - Dark/Light Mode Toggle Styles
+   ============================================ */
+
+/* ---- Theme Toggle Button ---- */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-base);
+  font-size: var(--font-size-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-toggle:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+  transform: rotate(20deg) scale(1.1);
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  position: absolute;
+  transition: all 0.4s ease;
+}
+
+body.light-mode .theme-toggle .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0); }
+body.light-mode .theme-toggle .icon-sun  { opacity: 1; transform: rotate(0deg) scale(1); }
+
+body:not(.light-mode) .theme-toggle .icon-sun  { opacity: 0; transform: rotate(90deg) scale(0); }
+body:not(.light-mode) .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* ---- Light Mode Overrides ---- */
+body.light-mode {
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(99, 102, 241, 0.15);
+}
+
+body.light-mode .card {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  border-color: rgba(99, 102, 241, 0.15);
+}
+
+body.light-mode .card:hover {
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
+}
+
+body.light-mode #sidebar {
+  background: #FFFFFF;
+  border-right-color: rgba(99, 102, 241, 0.1);
+  box-shadow: 2px 0 20px rgba(0,0,0,0.08);
+}
+
+body.light-mode #navbar {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom-color: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+body.light-mode .sidebar-nav-item a {
+  color: #475569;
+}
+
+body.light-mode .sidebar-nav-item a:hover,
+body.light-mode .sidebar-nav-item.active a {
+  color: var(--color-primary);
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+  background: #F8FAFC;
+  color: #0F172A;
+  border-color: #E2E8F0;
+}
+
+body.light-mode input:focus,
+body.light-mode textarea:focus,
+body.light-mode select:focus {
+  border-color: var(--color-primary);
+  background: #FFFFFF;
+}
+
+body.light-mode .modal {
+  background: #FFFFFF;
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+body.light-mode .btn-secondary {
+  background: #F1F5F9;
+  color: #0F172A;
+  border-color: #E2E8F0;
+}
+
+body.light-mode .tabs {
+  border-bottom-color: #E2E8F0;
+}
+
+body.light-mode .progress-bar-wrap {
+  background: #E2E8F0;
+}
+
+body.light-mode .badge-primary { background: rgba(99,102,241,0.1); }
+body.light-mode .badge-success  { background: rgba(16,185,129,0.1); }
+body.light-mode .badge-warning  { background: rgba(245,158,11,0.1); }
+body.light-mode .badge-danger   { background: rgba(239,68,68,0.1); }
+
+body.light-mode #page-loader {
+  background: #F1F5F9;
+}
+
+body.light-mode ::-webkit-scrollbar-track { background: #F1F5F9; }
+body.light-mode ::-webkit-scrollbar-thumb { background: #CBD5E1; }
+
+body.light-mode .divider {
+  background: #E2E8F0;
+}
+
+body.light-mode .empty-state i {
+  color: #94A3B8;
+}
+
+body.light-mode .shape {
+  opacity: 0.05;
+}
+
+/* ---- Theme Transition ---- */
+body, body * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Override for elements that shouldn't have color transition */
+button, a, .btn, .badge, .progress-bar, .tab-btn {
+  transition: all 0.3s ease;
+}

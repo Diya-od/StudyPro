@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Sign Up — StudyPro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="themes.css" />
+  <style>
+    body { display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg-primary);padding:24px 16px; }
+    .auth-bg { position:fixed;inset:0;z-index:0;
+      background:radial-gradient(ellipse at 20% 50%,rgba(99,102,241,.18) 0%,transparent 55%),
+                 radial-gradient(ellipse at 80% 20%,rgba(6,182,212,.12) 0%,transparent 55%),
+                 radial-gradient(ellipse at 60% 80%,rgba(139,92,246,.12) 0%,transparent 55%); }
+    .floating-orb { position:fixed;border-radius:50%;opacity:.06;pointer-events:none; }
+    .orb-1 { width:520px;height:520px;background:radial-gradient(circle,var(--color-primary),transparent);top:-150px;left:-150px;animation:floatSlow 12s ease-in-out infinite; }
+    .orb-2 { width:420px;height:420px;background:radial-gradient(circle,var(--color-accent),transparent);bottom:-110px;right:-110px;animation:floatSlow 10s ease-in-out infinite;animation-delay:-4s; }
+    .auth-card { position:relative;z-index:1;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+      border:1px solid var(--glass-border);border-radius:24px;padding:40px 38px;width:100%;max-width:510px;
+      box-shadow:0 24px 64px rgba(0,0,0,.45),0 0 0 1px rgba(99,102,241,.12);animation:fadeInUp .6s ease forwards; }
+    .auth-logo { display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px;text-decoration:none; }
+    .auth-logo-icon { width:46px;height:46px;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary));
+      border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;color:#fff;
+      box-shadow:0 4px 20px rgba(99,102,241,.4);animation:glow 3s ease-in-out infinite; }
+    .auth-logo-text { font-family:var(--font-heading);font-weight:800;font-size:1.55rem;
+      background:linear-gradient(135deg,var(--color-primary),var(--color-accent));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .auth-title { font-size:1.45rem;font-weight:800;margin-bottom:4px;text-align:center; }
+    .auth-subtitle { color:var(--text-muted);font-size:.86rem;text-align:center;margin-bottom:22px; }
+    .form-group { margin-bottom:14px; }
+    .form-row { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    .input-icon-wrap { position:relative; }
+    .input-icon-wrap > i.field-icon { position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.88rem;pointer-events:none;z-index:1; }
+    .input-icon-wrap input,.input-icon-wrap select { padding-left:42px;padding-right:14px; }
+    .input-icon-wrap.has-toggle input { padding-right:40px; }
+    .input-icon-wrap select { appearance:none;-webkit-appearance:none; }
+    .input-toggle { position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);
+      cursor:pointer;background:none;border:none;font-size:.88rem;padding:4px;transition:color .2s;z-index:1; }
+    .input-toggle:hover { color:var(--color-primary); }
+    /* strength */
+    .strength-bar { height:4px;border-radius:2px;background:var(--bg-tertiary);margin-top:7px;overflow:hidden; }
+    .strength-fill { height:100%;border-radius:2px;transition:width .35s ease,background .35s ease;width:0%; }
+    .strength-row { display:flex;align-items:center;justify-content:space-between;margin-top:4px; }
+    .strength-text { font-size:.72rem;font-weight:600; }
+    /* btns */
+    .auth-btn { width:100%;padding:13px 20px;border-radius:12px;font-size:.96rem;font-weight:700;
+      background:linear-gradient(135deg,var(--color-primary),var(--color-secondary));color:#fff;border:none;
+      cursor:pointer;box-shadow:0 4px 20px rgba(99,102,241,.4);transition:all .3s;
+      display:flex;align-items:center;justify-content:center;gap:8px; }
+    .auth-btn:hover { transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,.5); }
+    .auth-btn:disabled { opacity:.7;cursor:not-allowed;transform:none; }
+    .google-btn { width:100%;padding:11px 20px;border-radius:12px;font-size:.93rem;font-weight:600;
+      background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border-color);
+      cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:10px; }
+    .google-btn:hover { background:var(--bg-tertiary);border-color:rgba(99,102,241,.4);transform:translateY(-1px); }
+    .google-icon { width:20px;height:20px;flex-shrink:0; }
+    /* divider */
+    .auth-divider { display:flex;align-items:center;gap:12px;margin:14px 0; }
+    .auth-divider::before,.auth-divider::after { content:'';flex:1;height:1px;background:var(--border-color); }
+    .auth-divider span { font-size:.77rem;color:var(--text-muted);white-space:nowrap; }
+    /* alerts */
+    .auth-error { background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--color-danger);
+      border-radius:10px;padding:9px 14px;font-size:.82rem;margin-bottom:12px;display:none;align-items:center;gap:8px; }
+    .auth-error.show { display:flex;animation:fadeInUp .3s ease; }
+    .auth-success { background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--color-success);
+      border-radius:10px;padding:9px 14px;font-size:.82rem;margin-bottom:12px;display:none;align-items:center;gap:8px; }
+    .auth-success.show { display:flex;animation:fadeInUp .3s ease; }
+    /* switch & terms */
+    .auth-switch { text-align:center;margin-top:16px;font-size:.875rem;color:var(--text-muted); }
+    .auth-switch a { color:var(--color-primary);font-weight:600;text-decoration:none; }
+    .auth-switch a:hover { color:var(--color-accent); }
+    .terms-row { display:flex;align-items:flex-start;gap:10px;margin:6px 0 14px; }
+    .terms-row input[type=checkbox] { width:auto;margin-top:3px;cursor:pointer;accent-color:var(--color-primary);flex-shrink:0; }
+    .terms-row label { font-size:.8rem;color:var(--text-muted);margin:0;cursor:pointer;line-height:1.45; }
+    /* gmail suggestion */
+    .gmail-suggestion { background:var(--bg-tertiary);border:1px solid var(--border-color);border-radius:10px;
+      padding:8px 14px;font-size:.81rem;color:var(--text-secondary);margin-top:6px;display:none;
+      align-items:center;gap:8px;cursor:pointer;transition:all .2s; }
+    .gmail-suggestion.show { display:flex; }
+    .gmail-suggestion:hover { border-color:var(--color-primary);color:var(--color-primary); }
+    @media(max-width:480px){ .auth-card{padding:28px 18px;} .form-row{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div class="auth-bg"></div>
+<div class="floating-orb orb-1"></div>
+<div class="floating-orb orb-2"></div>
+
+<div id="page-loader">
+  <div class="loader-logo shimmer-text">StudyPro</div>
+  <div class="loader-dots"><span></span><span></span><span></span></div>
+</div>
+
+<div class="auth-card">
+  <a href="index.html" class="auth-logo">
+    <div class="auth-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+    <span class="auth-logo-text">StudyPro</span>
+  </a>
+
+  <h2 class="auth-title">Create Account 🎓</h2>
+  <p class="auth-subtitle">Join StudyPro and take control of your academics</p>
+
+  <div class="auth-error"   id="su-error">  <i class="fas fa-exclamation-circle"></i><span id="su-error-msg"></span></div>
+  <div class="auth-success" id="su-success"><i class="fas fa-check-circle"></i><span id="su-success-msg"></span></div>
+
+  <!-- Google Sign-Up -->
+  <button type="button" class="google-btn" onclick="handleGoogleSignup()">
+    <svg class="google-icon" viewBox="0 0 24 24">
+      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+    </svg>
+    Sign up with Google
+  </button>
+
+  <div class="auth-divider"><span>or sign up with email</span></div>
+
+  <form id="signup-form" onsubmit="handleSignup(event)">
+    <!-- Name -->
+    <div class="form-group">
+      <label>Full Name</label>
+      <div class="input-icon-wrap">
+        <i class="fas fa-user field-icon"></i>
+        <input type="text" id="su-name" placeholder="e.g. Arjun Singh" autocomplete="name"
+               required minlength="2" maxlength="60" />
+      </div>
+    </div>
+
+    <!-- Email + Username -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-envelope field-icon"></i>
+          <input type="email" id="su-email" placeholder="you@gmail.com" autocomplete="email"
+                 required oninput="onEmailInput(this.value)" />
+        </div>
+        <!-- Gmail auto-fill suggestion -->
+        <div class="gmail-suggestion" id="su-gmail-suggestion" onclick="fillSuEmailSuggestion()">
+          <i class="fas fa-google" style="color:#EA4335"></i>
+          <span id="su-gmail-text"></span>
+          <span style="margin-left:auto;font-size:.7rem;opacity:.6">tap</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-at field-icon"></i>
+          <input type="text" id="su-username" placeholder="arjun123" autocomplete="username"
+                 required minlength="3" maxlength="30" pattern="[a-zA-Z0-9_]+" title="Letters, numbers, underscore" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Branch + Semester -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Branch</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-code-branch field-icon"></i>
+          <select id="su-branch" required>
+            <option value="">Select</option>
+            <option value="CSE" selected>CSE</option>
+            <option value="CSE (AI&amp;ML)">CSE (AI&amp;ML)</option>
+            <option value="CSE (DS)">CSE (DS)</option>
+            <option value="CSE (IoT)">CSE (IoT)</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="ME">ME</option>
+            <option value="CE">CE</option>
+            <option value="IT">IT</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Semester</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-layer-group field-icon"></i>
+          <select id="su-semester" required>
+            <option value="">Select</option>
+            <option value="1">Sem 1</option><option value="2">Sem 2</option>
+            <option value="3">Sem 3</option><option value="4">Sem 4</option>
+            <option value="5">Sem 5</option><option value="6">Sem 6</option>
+            <option value="7">Sem 7</option><option value="8">Sem 8</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-icon-wrap has-toggle">
+        <i class="fas fa-lock field-icon"></i>
+        <input type="password" id="su-password" placeholder="Min. 6 characters"
+               autocomplete="new-password" required minlength="6" oninput="checkStrength(this.value)" />
+        <button type="button" class="input-toggle" onclick="togglePwd('su-password',this)">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+      <div class="strength-bar"><div class="strength-fill" id="su-strength-fill"></div></div>
+      <div class="strength-row">
+        <span class="strength-text" id="su-strength-text" style="color:var(--text-muted)">Enter a password</span>
+        <span id="su-strength-tips" style="font-size:.68rem;color:var(--text-muted)"></span>
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <div class="input-icon-wrap has-toggle">
+        <i class="fas fa-lock field-icon"></i>
+        <input type="password" id="su-confirm" placeholder="Re-enter password"
+               autocomplete="new-password" required oninput="checkMatch()" />
+        <button type="button" class="input-toggle" onclick="togglePwd('su-confirm',this)">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+      <div style="font-size:.72rem;margin-top:4px;" id="match-text"></div>
+    </div>
+
+    <!-- Password Hint -->
+    <div class="form-group">
+      <label>Password Hint <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+      <div class="input-icon-wrap">
+        <i class="fas fa-lightbulb field-icon"></i>
+        <input type="text" id="su-hint" placeholder="e.g. Name of your pet" maxlength="100" />
+      </div>
+    </div>
+
+    <div class="terms-row">
+      <input type="checkbox" id="su-terms" required />
+      <label for="su-terms">I understand this app stores data locally on this device only.</label>
+    </div>
+
+    <button class="auth-btn" type="submit" id="signup-btn">
+      <i class="fas fa-user-plus"></i> Create Account
+    </button>
+  </form>
+
+  <div class="auth-switch">
+    Already have an account? <a href="login.html"><i class="fas fa-sign-in-alt"></i> Sign in</a>
+  </div>
+</div>
+
+<button class="theme-toggle" style="position:fixed;top:20px;right:20px;z-index:10;" aria-label="Toggle theme">
+  <i class="fas fa-sun icon-sun"></i>
+  <i class="fas fa-moon icon-moon"></i>
+</button>
+
+<script src="localstorage.js"></script>
+<script src="api.js"></script>
+<script src="cloud-sync.js"></script>
+<script src="auth.js"></script>
+<script src="theme.js"></script>
+<script src="loader.js"></script>
+<script>
+const AUTH_KEY    = 'sd_users';
+const SESSION_KEY = 'sd_session';
+
+// Redirect if already logged in
+;(function(){
+  const s = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+  if (s) window.location.href = 'dashboard.html';
+})();
+
+/* ---- Eye toggle ---- */
+function togglePwd(id, btn) {
+  const inp = document.getElementById(id);
+  const ico = btn.querySelector('i');
+  if (inp.type === 'password') { inp.type = 'text';     ico.className = 'fas fa-eye-slash'; }
+  else                         { inp.type = 'password'; ico.className = 'fas fa-eye'; }
+}
+
+/* ---- Password strength ---- */
+const levels = [
+  { w:'0%',   bg:'transparent', text:'Enter a password',      tips:'' },
+  { w:'25%',  bg:'#EF4444',     text:'Weak',                   tips:'Add uppercase & numbers' },
+  { w:'50%',  bg:'#F59E0B',     text:'Fair',                   tips:'Add special characters' },
+  { w:'75%',  bg:'#3B82F6',     text:'Good',                   tips:'Almost there!' },
+  { w:'100%', bg:'#10B981',     text:'Strong 💪',              tips:'' }
+];
+
+function checkStrength(pw) {
+  let s = 0;
+  if (pw.length >= 6)  s++;
+  if (pw.length >= 10) s++;
+  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) s++;
+  if (/[^A-Za-z0-9]/.test(pw)) s++;
+  s = Math.min(s, 4);
+  const fill = document.getElementById('su-strength-fill');
+  const text = document.getElementById('su-strength-text');
+  const tips = document.getElementById('su-strength-tips');
+  fill.style.width      = levels[s].w;
+  fill.style.background = levels[s].bg;
+  text.textContent      = levels[s].text;
+  text.style.color      = levels[s].bg !== 'transparent' ? levels[s].bg : 'var(--text-muted)';
+  if (tips) tips.textContent = levels[s].tips;
+  checkMatch();
+}
+
+/* ---- Password match ---- */
+function checkMatch() {
+  const pw   = document.getElementById('su-password').value;
+  const conf = document.getElementById('su-confirm').value;
+  const el   = document.getElementById('match-text');
+  if (!conf) { el.textContent = ''; return; }
+  if (pw === conf) { el.textContent = '✅ Passwords match'; el.style.color = '#10B981'; }
+  else             { el.textContent = '❌ Passwords do not match'; el.style.color = '#EF4444'; }
+}
+
+/* ---- Gmail auto-suggest from email field ---- */
+let suggestedGmail = '';
+function onEmailInput(val) {
+  const strip = document.getElementById('su-gmail-suggestion');
+  const txt   = document.getElementById('su-gmail-text');
+  // Auto-generate username from email prefix
+  const usernameEl = document.getElementById('su-username');
+  if (!usernameEl.value && val.includes('@')) {
+    usernameEl.value = val.split('@')[0].replace(/[^a-zA-Z0-9_]/g,'').toLowerCase();
+  }
+  // If they typed a Gmail address, show confirmation strip
+  if (val.includes('@gmail.com') && val.length > 8) {
+    suggestedGmail = val;
+    txt.textContent = val;
+    strip.classList.add('show');
+  } else {
+    strip.classList.remove('show');
+  }
+}
+function fillSuEmailSuggestion() {
+  if (suggestedGmail) {
+    document.getElementById('su-email').value = suggestedGmail;
+    document.getElementById('su-gmail-suggestion').classList.remove('show');
+  }
+}
+
+/* ---- Google Sign-Up (simulated) ---- */
+function handleGoogleSignup() {
+  // Simulate: fill form with a demo Google account
+  const mockName  = 'Google User';
+  const mockEmail = prompt('Enter your Gmail address to link with Google sign-up:', 'you@gmail.com');
+  if (!mockEmail || !mockEmail.includes('@')) return;
+
+  document.getElementById('su-name').value  = mockName;
+  document.getElementById('su-email').value = mockEmail;
+  // Auto-generate username
+  document.getElementById('su-username').value = mockEmail.split('@')[0].replace(/[^a-zA-Z0-9_]/g,'').toLowerCase();
+
+  // Mark as google-linked account — no password needed, set random
+  const randomPwd = Math.random().toString(36).slice(2,10);
+  document.getElementById('su-password').value = randomPwd;
+  document.getElementById('su-confirm').value  = randomPwd;
+  checkStrength(randomPwd);
+
+  // Scroll to branch/semester for user to fill
+  document.getElementById('su-branch').scrollIntoView({ behavior:'smooth', block:'center' });
+
+  // Set googleLinked flag via hidden field
+  document.getElementById('su-name').dataset.googleLinked = 'true';
+
+  showInfo('Google account linked! Select your branch & semester, then click Create Account.');
+}
+
+function showInfo(msg) {
+  const el  = document.getElementById('su-success');
+  const txt = document.getElementById('su-success-msg');
+  txt.textContent = msg;
+  el.classList.add('show');
+}
+function showSuError(msg) {
+  const el  = document.getElementById('su-error');
+  const txt = document.getElementById('su-error-msg');
+  txt.textContent = msg;
+  el.classList.add('show');
+  document.getElementById('su-success').classList.remove('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+/* ---- Signup submit ---- */
+function handleSignup(e) {
+  e.preventDefault();
+  const name     = document.getElementById('su-name').value.trim();
+  const email    = document.getElementById('su-email').value.trim().toLowerCase();
+  const username = document.getElementById('su-username').value.trim().toLowerCase();
+  const branch   = document.getElementById('su-branch').value;
+  const semester = document.getElementById('su-semester').value;
+  const password = document.getElementById('su-password').value;
+  const confirm  = document.getElementById('su-confirm').value;
+  const hint     = document.getElementById('su-hint').value.trim();
+  const googleLinked = document.getElementById('su-name').dataset.googleLinked === 'true';
+  const btn      = document.getElementById('signup-btn');
+
+  if (password !== confirm) { showSuError('Passwords do not match.'); return; }
+  if (password.length < 6)  { showSuError('Password must be at least 6 characters.'); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+
+  // Backend-first registration via Auth (falls back to localStorage offline).
+  Auth.register({ name, email, username, password, branch, semester, hint })
+    .then((result) => {
+      if (!result.ok) {
+        showSuError(result.msg || 'Could not create account.');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+        return;
+      }
+      btn.innerHTML = '<i class="fas fa-check"></i> Account Created!';
+      showInfo(`Welcome, ${name}! Redirecting to your dashboard...`);
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+    })
+    .catch((err) => {
+      showSuError(err.message || 'Could not create account.');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+    });
+}
+</script>
+</body>
+</html>

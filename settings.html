@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Settings � StudyPro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="global.css" /><link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="themes.css" /><link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="components.css" /><link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo shimmer-text">StudyPro</div><div class="loader-dots"><span></span><span></span><span></span></div></div>
+<div class="app-layout">
+<aside id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo"><i class="fas fa-graduation-cap"></i></div><span class="sidebar-brand">StudyPro</span></div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">Main</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Dashboard"><a href="dashboard.html"><i class="fas fa-home"></i><span class="sidebar-nav-label-text">Dashboard</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Timetable"><a href="timetable.html"><i class="fas fa-calendar-week"></i><span class="sidebar-nav-label-text">Timetable</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Assignments"><a href="assignments.html"><i class="fas fa-tasks"></i><span class="sidebar-nav-label-text">Assignments</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Attendance"><a href="attendance.html"><i class="fas fa-user-check"></i><span class="sidebar-nav-label-text">Attendance</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Exams"><a href="exams.html"><i class="fas fa-file-alt"></i><span class="sidebar-nav-label-text">Exams</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="CGPA"><a href="cgpa.html"><i class="fas fa-award"></i><span class="sidebar-nav-label-text">CGPA</span></a></li>
+    </ul></div>
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">Productivity</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Productivity"><a href="productivity.html"><i class="fas fa-fire"></i><span class="sidebar-nav-label-text">Productivity</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Notes"><a href="notes.html"><i class="fas fa-sticky-note"></i><span class="sidebar-nav-label-text">Notes</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Analytics"><a href="analytics.html"><i class="fas fa-chart-bar"></i><span class="sidebar-nav-label-text">Analytics</span></a></li>
+    </ul></div>
+    <div class="sidebar-nav-section"><div class="sidebar-nav-label">CSE Hub</div><ul>
+      <li class="sidebar-nav-item" data-tooltip="Coding Hub"><a href="coding-hub.html"><i class="fas fa-code"></i><span class="sidebar-nav-label-text">Coding Hub</span></a></li>
+      <li class="sidebar-nav-item" data-tooltip="Calendar"><a href="calendar.html"><i class="fas fa-calendar-alt"></i><span class="sidebar-nav-label-text">Calendar</span></a></li>
+      <li class="sidebar-nav-item active" data-tooltip="Settings"><a href="settings.html"><i class="fas fa-cog"></i><span class="sidebar-nav-label-text">Settings</span></a></li>
+    </ul></div>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-avatar">AS</div><div class="sidebar-user-info"><div class="sidebar-user-name">Arjun Singh</div><div class="sidebar-user-role">CSE | Sem 6</div></div></div></div>
+</aside>
+<header id="navbar">
+  <div class="navbar-left"><button class="sidebar-toggle-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button><span class="navbar-page-title">Settings</span></div>
+  <div class="navbar-right"><span class="navbar-greeting" id="greeting-text"></span><button class="theme-toggle"><i class="fas fa-sun icon-sun"></i><i class="fas fa-moon icon-moon"></i></button><button class="notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button><div class="navbar-avatar">AS</div></div>
+</header>
+
+<main class="main-content">
+  <div class="page-hero" data-aos="fade-up">
+    <div style="position:relative;z-index:1">
+      <h1 class="page-hero-title"><i class="fas fa-cog" style="color:var(--color-primary)"></i> Settings</h1>
+      <p class="page-hero-subtitle">Personalize your dashboard and manage your data.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;" data-aos="fade-up">
+    <!-- Profile Card -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-user-circle" style="color:var(--color-primary)"></i> Profile</div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary));display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:#fff;flex-shrink:0;" id="profile-avatar-big">AS</div>
+        <div>
+          <div style="font-size:1.2rem;font-weight:700;" id="profile-display-name">Set your name below</div>
+          <div style="color:var(--text-muted);font-size:0.85rem;" id="profile-display-info">CSE � Semester 6</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="p-name" placeholder="e.g. Arjun Singh" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Branch</label>
+          <select id="p-branch">
+            <option value="CSE">Computer Science (CSE)</option>
+            <option value="CSE (AI&ML)">CSE (AI &amp; ML)</option>
+            <option value="CSE (DS)">CSE (Data Science)</option>
+            <option value="IT">Information Technology</option>
+            <option value="ECE">Electronics &amp; Communication</option>
+            <option value="EEE">Electrical &amp; Electronics</option>
+            <option value="MECH">Mechanical</option>
+            <option value="CIVIL">Civil</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Semester</label>
+          <select id="p-semester">
+            <option value="1">Semester 1</option><option value="2">Semester 2</option>
+            <option value="3">Semester 3</option><option value="4">Semester 4</option>
+            <option value="5">Semester 5</option><option value="6">Semester 6</option>
+            <option value="7">Semester 7</option><option value="8">Semester 8</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>College / University Name</label>
+        <input type="text" id="p-college" placeholder="e.g. VIT University, Chennai" autocomplete="organization" />
+      </div>
+      <div class="form-group">
+        <label>Roll Number / Enrollment ID</label>
+        <input type="text" id="p-roll" placeholder="e.g. 21BCS1234" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="p-email" placeholder="your@email.com" autocomplete="email" readonly
+               style="opacity:0.7;cursor:not-allowed;" title="Email is set at registration and cannot be changed here" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="saveProfile()">
+        <i class="fas fa-save"></i> Save Profile
+      </button>
+    </div>
+
+    <!-- Theme & Appearance -->
+    <div>
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-title"><i class="fas fa-palette" style="color:var(--color-secondary)"></i> Appearance</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--bg-tertiary);border-radius:12px;margin-bottom:12px;">
+          <div>
+            <div style="font-weight:600;">Dark Mode</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Currently: <span id="current-theme">Dark</span></div>
+          </div>
+          <button class="theme-toggle" onclick="ThemeManager.toggle();updateThemeLabel()">
+            <i class="fas fa-sun icon-sun"></i>
+            <i class="fas fa-moon icon-moon"></i>
+          </button>
+        </div>
+        <div style="font-size:0.85rem;color:var(--text-muted);padding:12px;background:rgba(99,102,241,0.05);border-radius:8px;border:1px solid rgba(99,102,241,0.1);">
+          <strong>Color Palette:</strong><br>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#6366F1;box-shadow:0 0 8px rgba(99,102,241,0.5);" title="Primary Indigo"></div>
+            <div style="width:28px;height:28px;border-radius:50%;background:#8B5CF6;" title="Secondary Purple"></div>
+            <div style="width:28px;height:28px;border-radius:50%;background:#06B6D4;" title="Accent Cyan"></div>
+            <div style="width:28px;height:28px;border-radius:50%;background:#10B981;" title="Success Green"></div>
+            <div style="width:28px;height:28px;border-radius:50%;background:#F59E0B;" title="Warning Orange"></div>
+            <div style="width:28px;height:28px;border-radius:50%;background:#EF4444;" title="Danger Red"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications (UI Only) -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-bell" style="color:var(--color-warning)"></i> Notifications</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-tertiary);border-radius:8px;">
+            <span style="font-size:0.9rem;">Assignment Due Reminders</span>
+            <input type="checkbox" id="notif-assignments" checked style="width:auto;cursor:pointer;" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-tertiary);border-radius:8px;">
+            <span style="font-size:0.9rem;">Exam Countdown Alerts</span>
+            <input type="checkbox" id="notif-exams" checked style="width:auto;cursor:pointer;" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-tertiary);border-radius:8px;">
+            <span style="font-size:0.9rem;">Pomodoro Session End</span>
+            <input type="checkbox" id="notif-pomodoro" checked style="width:auto;cursor:pointer;" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-tertiary);border-radius:8px;">
+            <span style="font-size:0.9rem;">Daily Goal Reminders</span>
+            <input type="checkbox" id="notif-goals" style="width:auto;cursor:pointer;" />
+          </div>
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:12px;">Note: Browser notifications require HTTPS and user permission.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Management -->
+  <div class="card" data-aos="fade-up" style="margin-top:24px;">
+    <div class="card-title"><i class="fas fa-database" style="color:var(--color-accent)"></i> Data Management</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+      <div style="background:var(--bg-tertiary);border-radius:12px;padding:20px;text-align:center;">
+        <i class="fas fa-download" style="font-size:2rem;color:var(--color-success);margin-bottom:12px;display:block;"></i>
+        <h5 style="margin-bottom:8px;">Export All Data</h5>
+        <p style="font-size:0.8rem;margin-bottom:12px;">Download all your data as JSON backup</p>
+        <button class="btn btn-success btn-sm" onclick="exportData()"><i class="fas fa-download"></i> Export JSON</button>
+      </div>
+      <div style="background:var(--bg-tertiary);border-radius:12px;padding:20px;text-align:center;">
+        <i class="fas fa-upload" style="font-size:2rem;color:var(--color-primary);margin-bottom:12px;display:block;"></i>
+        <h5 style="margin-bottom:8px;">Import Data</h5>
+        <p style="font-size:0.8rem;margin-bottom:12px;">Restore from a previously exported JSON file</p>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+          <i class="fas fa-upload"></i> Import JSON
+          <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importData(event)" />
+        </label>
+      </div>
+      <div style="background:var(--bg-tertiary);border-radius:12px;padding:20px;text-align:center;">
+        <i class="fas fa-trash-alt" style="font-size:2rem;color:var(--color-danger);margin-bottom:12px;display:block;"></i>
+        <h5 style="margin-bottom:8px;">Clear All Data</h5>
+        <p style="font-size:0.8rem;margin-bottom:12px;"><i class="fas fa-exclamation-triangle" style="color:var(--color-danger);"></i> Permanently delete all app data</p>
+        <button class="btn btn-danger btn-sm" onclick="clearAllData()"><i class="fas fa-trash"></i> Clear Everything</button>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding:12px;background:rgba(99,102,241,0.05);border-radius:8px;border:1px solid rgba(99,102,241,0.1);">
+      <div style="font-size:0.85rem;font-weight:600;margin-bottom:6px;">Storage Usage</div>
+      <div id="storage-info" style="font-size:0.8rem;color:var(--text-muted);">Calculating...</div>
+    </div>
+  </div>
+
+  <!-- App Info -->
+  <div class="card" data-aos="fade-up" style="margin-top:24px;text-align:center;">
+    <div style="font-size:2rem;margin-bottom:8px;color:var(--color-primary);"><i class="fas fa-graduation-cap"></i></div>
+    <h3>StudyPro v1.0</h3>
+    <p style="margin-top:8px;">Built for CSE Students � Frontend Only � LocalStorage Powered</p>
+    <div style="margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <span class="badge badge-primary"><i class="fas fa-code"></i> Vanilla JS</span>
+      <span class="badge badge-success"><i class="fas fa-database"></i> LocalStorage</span>
+      <span class="badge badge-accent"><i class="fas fa-chart-bar"></i> Chart.js</span>
+      <span class="badge badge-secondary"><i class="fas fa-calendar"></i> FullCalendar</span>
+    </div>
+  </div>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="localstorage.js"></script><script src="api.js"></script><script src="cloud-sync.js"></script><script src="theme.js"></script>
+<script src="loader.js"></script><script src="scroll-top.js"></script>
+<script src="animations.js"></script><script src="main.js"></script>
+<script src="notifications.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadProfileForm();
+  updateThemeLabel();
+  calcStorageUsage();
+});
+
+function loadProfileForm() {
+  const p = SD.get(SD.KEYS.PROFILE) || {};
+  document.getElementById('p-name').value     = p.name     || '';
+  document.getElementById('p-college').value  = p.college  || '';
+  document.getElementById('p-roll').value     = p.roll     || '';
+  document.getElementById('p-email').value    = p.email    || '';
+
+  // Branch select � find matching option or default to CSE
+  const branchSel = document.getElementById('p-branch');
+  const branchOpts = Array.from(branchSel.options).map(o => o.value);
+  branchSel.value = branchOpts.includes(p.branch) ? p.branch : 'CSE';
+
+  // Semester select
+  const semSel = document.getElementById('p-semester');
+  semSel.value = p.semester || '6';
+
+  // Update avatar preview
+  const displayName = p.name || 'Set your name below';
+  const displayInfo = [p.branch || 'CSE', p.semester ? 'Semester ' + p.semester : ''].filter(Boolean).join(' � ');
+  const initials    = p.name
+    ? p.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
+    : '?';
+  document.getElementById('profile-avatar-big').textContent   = initials;
+  document.getElementById('profile-display-name').textContent = displayName;
+  document.getElementById('profile-display-info').textContent = displayInfo;
+}
+
+function saveProfile() {
+  const name     = document.getElementById('p-name').value.trim();
+  const branch   = document.getElementById('p-branch').value;
+  const semester = document.getElementById('p-semester').value;
+  const college  = document.getElementById('p-college').value.trim();
+  const roll     = document.getElementById('p-roll').value.trim();
+
+  if (!name) { App.toast('Please enter your name', 'error'); return; }
+
+  // Read existing profile so email/username fields are never lost
+  const existing = SD.get(SD.KEYS.PROFILE) || {};
+  const updated  = Object.assign({}, existing, { name, branch, semester, college, roll });
+  SD.set(SD.KEYS.PROFILE, updated);
+
+  // Also sync back to sd_users so next login doesn't overwrite
+  try {
+    const rawSess = localStorage.getItem('sd_session') || sessionStorage.getItem('sd_session');
+    if (rawSess) {
+      const sess  = JSON.parse(rawSess);
+      const users = JSON.parse(localStorage.getItem('sd_users') || '[]');
+      const idx   = users.findIndex(u => u.id === sess.userId);
+      if (idx !== -1) {
+        users[idx] = Object.assign({}, users[idx], { name, branch, semester, college, roll });
+        localStorage.setItem('sd_users', JSON.stringify(users));
+      }
+    }
+  } catch(e) { /* ignore */ }
+
+  App.toast('Profile saved!', 'success');
+  loadProfileForm();
+  App.updateProfileDisplay();
+}
+
+function updateThemeLabel() {
+  const el = document.getElementById('current-theme');
+  if (el) el.textContent = document.body.classList.contains('light-mode') ? 'Light' : 'Dark';
+}
+
+function exportData() {
+  const data = SD.exportAll();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `studypro-backup-${SD.today()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  App.toast('Data exported successfully!', 'success');
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      App.confirm('This will overwrite your current data with the imported data.', 'Import Data?', () => {
+        SD.importAll(data);
+        App.toast('Data imported successfully! Refreshing...', 'success');
+        setTimeout(() => location.reload(), 1500);
+      });
+      document.getElementById('confirm-ok').textContent = 'Import';
+    } catch (err) {
+      App.toast('Invalid JSON file. Please check the file and try again.', 'error');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function clearAllData() {
+  App.confirm('?? This will permanently delete ALL your data including assignments, notes, attendance, CGPA, and everything else. This cannot be undone!', 'Clear ALL Data?', () => {
+    SD.clear();
+    App.toast('All data cleared. Redirecting...', 'warning');
+    setTimeout(() => window.location.href = 'dashboard.html', 1500);
+  });
+  document.getElementById('confirm-ok').textContent = 'Delete Everything';
+  document.getElementById('confirm-ok').style.background = '#EF4444';
+}
+
+function calcStorageUsage() {
+  const el = document.getElementById('storage-info');
+  if (!el) return;
+  let total = 0;
+  Object.values(SD.KEYS).forEach(key => {
+    const val = localStorage.getItem(key);
+    if (val) total += val.length;
+  });
+  const kb = (total / 1024).toFixed(1);
+  el.innerHTML = `Used: <strong>${kb} KB</strong> � Items: <strong>${Object.values(SD.KEYS).filter(k=>localStorage.getItem(k)).length}</strong> data stores � Browser limit: ~5 MB`;
+}
+</script>
+</body>
+</html>

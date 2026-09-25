@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>StudyPro — Smart Student Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-logo shimmer-text">StudyPro</div>
+  <div class="loader-dots">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="landing-nav" id="landing-nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+    <span class="nav-logo-text">StudyPro</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#cta">Get Started</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" aria-label="Toggle theme">
+      <i class="fas fa-sun icon-sun"></i>
+      <i class="fas fa-moon icon-moon"></i>
+    </button>
+    <a href="login.html" class="btn btn-outline btn-sm nav-login-btn">
+      <i class="fas fa-sign-in-alt"></i> Login
+    </a>
+    <a href="signup.html" class="btn btn-primary btn-sm">
+      <i class="fas fa-user-plus"></i> Sign Up
+    </a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="hero">
+  <div id="particles-js"></div>
+
+  <!-- Floating Elements -->
+  <div class="hero-floating-1"><i class="fas fa-book-open"></i></div>
+  <div class="hero-floating-2"><i class="fas fa-code"></i></div>
+  <div class="hero-floating-3"><i class="fas fa-chart-line"></i></div>
+  <div class="hero-floating-4"><i class="fas fa-brain"></i></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      🎓 Built for CSE Students
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line-1">Your All-in-One</span>
+      <span class="line-2">Smart Student Dashboard</span>
+    </h1>
+
+    <div class="hero-typed-wrapper">
+      Track <span id="typed-text"></span>
+    </div>
+
+    <p class="hero-subtitle">
+      Manage assignments, attendance, CGPA, coding progress, and productivity — 
+      all in one beautiful, offline-first dashboard built for the modern CSE student.
+    </p>
+
+    <div class="hero-actions">
+      <a href="signup.html" class="hero-btn-primary">
+        <i class="fas fa-user-plus"></i> Sign Up Free
+      </a>
+      <a href="login.html" class="hero-btn-secondary">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="13" data-suffix="+">0+</div>
+        <div class="hero-stat-label">Feature Pages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="100" data-suffix="%">0%</div>
+        <div class="hero-stat-label">Free Forever</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="0" data-suffix="kb">0kb</div>
+        <div class="hero-stat-label">Server Needed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="50" data-suffix="+">0+</div>
+        <div class="hero-stat-label">Smart Features</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section id="features">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-badge"><i class="fas fa-star"></i> Everything You Need</div>
+      <h2 class="section-heading">Powerful Features for <span class="gradient-text">Every Student</span></h2>
+      <p class="section-desc">From daily assignments to DSA prep — one dashboard rules them all.</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Feature 1 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="50">
+        <div class="feature-icon" style="background: rgba(99,102,241,0.15);">📚</div>
+        <h3>Academic Hub</h3>
+        <p>Smart timetable, assignment tracker, attendance calculator, exam countdown, and CGPA calculator in one place.</p>
+        <div class="feature-tags">
+          <span class="feature-tag badge badge-primary">Timetable</span>
+          <span class="feature-tag badge badge-warning">Assignments</span>
+          <span class="feature-tag badge badge-success">CGPA</span>
+          <span class="feature-tag badge badge-danger">Exams</span>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon" style="background: rgba(16,185,129,0.15);">🎯</div>
+        <h3>Productivity Center</h3>
+        <p>Pomodoro timer, daily & weekly goals, habit tracker, focus mode, and productivity score tracking.</p>
+        <div class="feature-tags">
+          <span class="feature-tag badge badge-primary">Pomodoro</span>
+          <span class="feature-tag badge badge-success">Habits</span>
+          <span class="feature-tag badge badge-accent">Goals</span>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="feature-icon" style="background: rgba(6,182,212,0.15);">💻</div>
+        <h3>Coding Hub</h3>
+        <p>DSA topic tracker, LeetCode progress rings, contest log, project tracker, company wishlist, and interview notes.</p>
+        <div class="feature-tags">
+          <span class="feature-tag badge badge-accent">DSA</span>
+          <span class="feature-tag badge badge-secondary">LeetCode</span>
+          <span class="feature-tag badge badge-primary">Projects</span>
+        </div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon" style="background: rgba(245,158,11,0.15);">📊</div>
+        <h3>Analytics Dashboard</h3>
+        <p>Beautiful Chart.js visualizations for study hours, attendance, goal rates, productivity trends, and subject progress.</p>
+        <div class="feature-tags">
+          <span class="feature-tag badge badge-warning">Charts</span>
+          <span class="feature-tag badge badge-primary">Analytics</span>
+          <span class="feature-tag badge badge-success">Trends</span>
+        </div>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="250">
+        <div class="feature-icon" style="background: rgba(139,92,246,0.15);">📝</div>
+        <h3>Notes & Knowledge Base</h3>
+        <p>Rich text notes, markdown support, tag system, subject filters, code snippet storage, and quick notes widget.</p>
+        <div class="feature-tags">
+          <span class="feature-tag badge badge-secondary">Rich Text</span>
+          <span class="feature-tag badge badge-accent">Tags</span>
+          <span class="feature-tag badge badge-primary">Code Snippets</span>
+        </div>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon" style="background: rgba(239,68,68,0.15);">📅</div>
+        <h3>Smart Calendar</h3>
+        <p>FullCalendar integration with exam dates, assignment deadlines, custom events, reminders, and event color coding.</p>
+        <div class="feature-tags">
+          <span class="feature-tag badge badge-danger">Deadlines</span>
+          <span class="feature-tag badge badge-warning">Events</span>
+          <span class="feature-tag badge badge-success">Reminders</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-badge"><i class="fas fa-magic"></i> Simple Setup</div>
+      <h2 class="section-heading">Up and Running in <span class="gradient-text">60 Seconds</span></h2>
+      <p class="section-desc">No signup, no server, no npm install. Just open and go.</p>
+    </div>
+
+    <div class="steps-container" data-aos="fade-up" data-aos-delay="100">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Open Dashboard</h4>
+        <p>Click "Get Started" and your dashboard loads instantly in the browser.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>Set Your Profile</h4>
+        <p>Add your name, branch, and semester in Settings for a personalized experience.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Start Tracking</h4>
+        <p>Add subjects, assignments, habits, and goals. Everything saves automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h4>Stay on Top</h4>
+        <p>Check analytics, coding progress, and productivity scores daily.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-box" data-aos="zoom-in">
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+      </div>
+      <h2>Ready to <span class="shimmer-text">Level Up</span> Your Student Life?</h2>
+      <p>Join thousands of CSE students who track smarter, not harder.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="login.html" class="hero-btn-primary">
+          <i class="fas fa-rocket"></i> Launch Dashboard Now
+        </a>
+        <a href="settings.html" class="hero-btn-secondary">
+          <i class="fas fa-user-cog"></i> Setup Profile
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="landing-footer">
+  <p>Built with ❤️ for CSE Students · No backend · 100% Local · <a href="dashboard.html">Open App</a></p>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scroll-top-btn" aria-label="Scroll to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+<script src="https://unpkg.com/vanilla-tilt@1.8.0/dist/vanilla-tilt.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="localstorage.js"></script>
+<script src="theme.js"></script>
+<script src="loader.js"></script>
+<script src="scroll-top.js"></script>
+<script src="animations.js"></script>
+<script>
+  // Particles.js Config
+  particlesJS('particles-js', {
+    particles: {
+      number: { value: 80, density: { enable: true, value_area: 800 } },
+      color: { value: ['#6366F1','#8B5CF6','#06B6D4'] },
+      shape: { type: 'circle' },
+      opacity: { value: 0.5, random: true, anim: { enable: true, speed: 0.8, opacity_min: 0.1 } },
+      size: { value: 3, random: true, anim: { enable: true, speed: 2, size_min: 0.5 } },
+      line_linked: { enable: true, distance: 150, color: '#6366F1', opacity: 0.2, width: 1 },
+      move: { enable: true, speed: 1.2, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
+    },
+    interactivity: {
+      detect_on: 'canvas',
+      events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },
+      modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
+    },
+    retina_detect: true
+  });
+
+  // Typed.js
+  document.addEventListener('DOMContentLoaded', () => {
+    new Typed('#typed-text', {
+      strings: [
+        'Assignments & Deadlines',
+        'Attendance & CGPA',
+        'DSA & LeetCode Progress',
+        'Habits & Productivity',
+        'Exam Countdowns',
+        'Study Streaks 🔥'
+      ],
+      typeSpeed: 60,
+      backSpeed: 30,
+      backDelay: 2000,
+      loop: true,
+      cursorChar: '|'
+    });
+
+    // Vanilla Tilt on feature cards
+    VanillaTilt.init(document.querySelectorAll('.feature-card'), {
+      max: 8,
+      speed: 300,
+      glare: true,
+      'max-glare': 0.15
+    });
+
+    // Navbar scroll effect
+    const nav = document.getElementById('landing-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // GSAP Hero animations
+    if (typeof gsap !== 'undefined') {
+      gsap.from('.hero-badge', { y: -30, opacity: 0, duration: 0.7, ease: 'power3.out' });
+      gsap.from('.hero-title', { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.2 });
+      gsap.from('.hero-typed-wrapper', { y: 30, opacity: 0, duration: 0.7, ease: 'power2.out', delay: 0.5 });
+      gsap.from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.7, ease: 'power2.out', delay: 0.6 });
+      gsap.from('.hero-actions', { y: 30, opacity: 0, duration: 0.7, ease: 'power2.out', delay: 0.7 });
+      gsap.from('.hero-stats', { y: 30, opacity: 0, duration: 0.7, ease: 'power2.out', delay: 0.9 });
+    }
+  });
+</script>
+</body>
+</html>

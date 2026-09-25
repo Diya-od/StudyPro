@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Dashboard � StudyPro</title>
+  <!-- Emergency loader kill: if page takes >2s, force-hide loader -->
+  <script>
+    window.__loaderKill = setTimeout(function() {
+      var l = document.getElementById('page-loader');
+      if (l) { l.style.display = 'none'; }
+    }, 2000);
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="components.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-logo shimmer-text">StudyPro</div>
+  <div class="loader-dots"><span></span><span></span><span></span></div>
+</div>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><i class="fas fa-graduation-cap"></i></div>
+      <span class="sidebar-brand">StudyPro</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">Main</div>
+        <ul>
+          <li class="sidebar-nav-item active" data-tooltip="Dashboard">
+            <a href="dashboard.html"><i class="fas fa-home"></i><span class="sidebar-nav-label-text">Dashboard</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Timetable">
+            <a href="timetable.html"><i class="fas fa-calendar-week"></i><span class="sidebar-nav-label-text">Timetable</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Assignments">
+            <a href="assignments.html"><i class="fas fa-tasks"></i><span class="sidebar-nav-label-text">Assignments</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Attendance">
+            <a href="attendance.html"><i class="fas fa-user-check"></i><span class="sidebar-nav-label-text">Attendance</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Exams">
+            <a href="exams.html"><i class="fas fa-file-alt"></i><span class="sidebar-nav-label-text">Exams</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="CGPA">
+            <a href="cgpa.html"><i class="fas fa-award"></i><span class="sidebar-nav-label-text">CGPA</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">Productivity</div>
+        <ul>
+          <li class="sidebar-nav-item" data-tooltip="Productivity">
+            <a href="productivity.html"><i class="fas fa-fire"></i><span class="sidebar-nav-label-text">Productivity</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Notes">
+            <a href="notes.html"><i class="fas fa-sticky-note"></i><span class="sidebar-nav-label-text">Notes</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Analytics">
+            <a href="analytics.html"><i class="fas fa-chart-bar"></i><span class="sidebar-nav-label-text">Analytics</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">CSE Hub</div>
+        <ul>
+          <li class="sidebar-nav-item" data-tooltip="Coding Hub">
+            <a href="coding-hub.html"><i class="fas fa-code"></i><span class="sidebar-nav-label-text">Coding Hub</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Calendar">
+            <a href="calendar.html"><i class="fas fa-calendar-alt"></i><span class="sidebar-nav-label-text">Calendar</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Study Plan">
+            <a href="study-plan.html"><i class="fas fa-brain"></i><span class="sidebar-nav-label-text">Study Plan</span></a>
+          </li>
+          <li class="sidebar-nav-item" data-tooltip="Settings">
+            <a href="settings.html"><i class="fas fa-cog"></i><span class="sidebar-nav-label-text">Settings</span></a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">AS</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Student</div>
+          <div class="sidebar-user-role">CSE Student</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()" title="Logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span class="sidebar-nav-label-text">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <div class="navbar-left">
+      <button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="navbar-page-title">Dashboard</span>
+    </div>
+    <div class="navbar-right">
+      <span class="navbar-greeting" id="greeting-text"></span>
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <i class="fas fa-sun icon-sun"></i>
+        <i class="fas fa-moon icon-moon"></i>
+      </button>
+      <button class="notif-permission-btn" id="notif-perm-btn" onclick="StudyNotif.requestPermission().then(()=>document.getElementById('notif-perm-btn').style.display='none')" title="Enable push notifications" aria-label="Enable notifications" style="display:none;">
+        <i class="fas fa-bell-slash"></i>
+      </button>
+      <button class="notification-btn" aria-label="Notifications">
+        <i class="fas fa-bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+      <div class="navbar-avatar" title="Profile">AS</div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Page Hero -->
+    <div class="page-hero" data-aos="fade-up">
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-3"></div>
+      </div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <h1 class="page-hero-title" id="dashboard-greeting">Good Morning, Student!</h1>
+        </div>
+        <p class="page-hero-subtitle">Here's your academic overview for today.</p>
+        <div class="quick-actions" style="margin-top:16px;">
+          <a href="assignments.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Assignment</a>
+          <a href="notes.html" class="btn btn-secondary btn-sm"><i class="fas fa-sticky-note"></i> Quick Note</a>
+          <a href="timetable.html" class="btn btn-secondary btn-sm"><i class="fas fa-calendar-week"></i> View Timetable</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card primary">
+        <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+        <div class="stat-value" id="stat-pending">0</div>
+        <div class="stat-label">Pending Assignments</div>
+        <div class="stat-change negative" id="stat-overdue-note"></div>
+      </div>
+      <div class="stat-card success">
+        <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+        <div class="stat-value" id="stat-attendance">--%</div>
+        <div class="stat-label">Overall Attendance</div>
+        <div class="stat-change" id="stat-att-status"></div>
+      </div>
+      <div class="stat-card warning">
+        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="stat-value" id="stat-exam-days">--</div>
+        <div class="stat-label">Days to Next Exam</div>
+        <div class="stat-change" id="stat-exam-name" style="color:var(--text-muted);font-weight:500;"></div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-icon"><i class="fas fa-award"></i></div>
+        <div class="stat-value" id="stat-cgpa">--</div>
+        <div class="stat-label">Current CGPA</div>
+        <div class="stat-change positive" id="stat-cgpa-target"></div>
+      </div>
+      <div class="stat-card secondary">
+        <div class="stat-icon"><i class="fas fa-fire"></i></div>
+        <div class="stat-value" id="stat-streak">0</div>
+        <div class="stat-label">Study Streak</div>
+        <div class="stat-change positive">Keep it up!</div>
+      </div>
+    </div>
+
+    <!-- AI Productivity Agent -->
+    <div class="ai-agent-card" data-aos="fade-up">
+      <div class="ai-agent-header">
+        <div class="ai-agent-title-row">
+          <div class="ai-agent-icon">
+            <i class="fas fa-robot"></i>
+            <span class="ai-pulse"></span>
+          </div>
+          <div>
+            <h3 class="ai-agent-title">AI Productivity Coach</h3>
+            <p class="ai-agent-subtitle" id="ai-agent-insight">Analyzing your academic data...</p>
+          </div>
+        </div>
+        <button class="ai-agent-refresh" onclick="renderAIAgent(true)" title="Refresh recommendations">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+      </div>
+
+      <div class="ai-agent-stats" id="ai-agent-stats">
+        <div class="ai-stat-item">
+          <span class="ai-stat-value" id="ai-tasks-total">-</span>
+          <span class="ai-stat-label">Tasks</span>
+        </div>
+        <div class="ai-stat-item">
+          <span class="ai-stat-value" id="ai-tasks-done">0</span>
+          <span class="ai-stat-label">Done</span>
+        </div>
+        <div class="ai-stat-item">
+          <span class="ai-stat-value" id="ai-total-time">-</span>
+          <span class="ai-stat-label">Total Time</span>
+        </div>
+        <div class="ai-stat-item">
+          <span class="ai-stat-value" id="ai-progress-pct">0%</span>
+          <span class="ai-stat-label">Progress</span>
+        </div>
+      </div>
+
+      <div class="ai-agent-progress">
+        <div class="ai-progress-bar">
+          <div class="ai-progress-fill" id="ai-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="ai-agent-tasks" id="ai-agent-tasks">
+        <!-- Tasks rendered by JS -->
+      </div>
+
+      <div class="ai-agent-alerts" id="ai-agent-alerts">
+        <!-- Alerts rendered by JS -->
+      </div>
+    </div>
+
+    <!-- To-Do List (linked with AI Productivity Coach) -->
+    <div class="todo-card" data-aos="fade-up">
+      <div class="todo-header">
+        <div class="todo-title-row">
+          <div class="todo-icon"><i class="fas fa-list-check"></i></div>
+          <div>
+            <h3 class="todo-title">To-Do List <span class="todo-linked-tag"><i class="fas fa-link"></i> Linked to AI Coach</span></h3>
+            <p class="todo-subtitle">Your tasks sync with the AI Coach — progress, priority &amp; completion stay in step</p>
+          </div>
+        </div>
+        <div class="todo-progress-mini">
+          <span id="todo-count-label">0 / 0 done</span>
+          <div class="todo-mini-bar"><div class="todo-mini-fill" id="todo-mini-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="todo-add-row">
+        <input type="text" id="todo-input" placeholder="Add a task and press Enter..." autocomplete="off" onkeydown="if(event.key==='Enter')addTodo()" />
+        <select id="todo-priority" class="todo-priority-select" title="Priority">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="addTodo()"><i class="fas fa-plus"></i> Add</button>
+      </div>
+
+      <div class="todo-filters">
+        <button class="todo-filter-btn active" data-filter="all" onclick="setTodoFilter('all')">All</button>
+        <button class="todo-filter-btn" data-filter="ai" onclick="setTodoFilter('ai')"><i class="fas fa-robot"></i> AI Coach</button>
+        <button class="todo-filter-btn" data-filter="mine" onclick="setTodoFilter('mine')">My Tasks</button>
+        <button class="todo-filter-btn" data-filter="active" onclick="setTodoFilter('active')">Active</button>
+        <button class="todo-filter-btn" data-filter="done" onclick="setTodoFilter('done')">Completed</button>
+      </div>
+
+      <div class="todo-list" id="todo-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Left Column: Today's Classes + Assignments -->
+      <div class="dash-col-left">
+        <div class="card">
+          <div class="card-title"><i class="fas fa-calendar-day" style="color:var(--color-primary)"></i> Today's Classes</div>
+          <div id="today-classes-list">
+            <div class="empty-state">
+              <i class="fas fa-calendar-times"></i>
+              <h5>No classes today</h5>
+              <p>Add your timetable to see today's schedule</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <i class="fas fa-tasks" style="color:var(--color-warning)"></i> Upcoming Assignments
+            <a href="assignments.html" class="btn btn-sm btn-outline" style="margin-left:auto;">View All</a>
+          </div>
+          <div id="dashboard-assignments-list">
+            <div class="empty-state">
+              <i class="fas fa-clipboard-check"></i>
+              <h5>All caught up!</h5>
+              <p>No pending assignments</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Streak + Exam Countdown + Recent Activity -->
+      <div class="dash-col-right">
+        <!-- Study Streak -->
+        <div class="streak-card">
+          <div class="streak-fire"><i class="fas fa-fire"></i></div>
+          <div class="streak-number" id="streak-display">0</div>
+          <div style="font-weight:600;margin-top:8px;">Day Streak</div>
+          <p style="font-size:0.8rem;margin-top:4px;">Open the app daily to build your streak!</p>
+        </div>
+
+        <!-- Exam Countdown -->
+        <div class="card">
+          <div class="card-title"><i class="fas fa-hourglass-half" style="color:var(--color-danger)"></i> Exam Countdown</div>
+          <div id="dashboard-exam-countdown">
+            <div class="empty-state" style="padding:20px 0;">
+              <i class="fas fa-calendar-times"></i>
+              <p>No upcoming exams</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-title"><i class="fas fa-history" style="color:var(--color-accent)"></i> Recent Activity</div>
+          <div class="activity-feed" id="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon success"><i class="fas fa-check"></i></div>
+              <div class="activity-content">
+                <div class="activity-title">Welcome to StudyPro!</div>
+                <div class="activity-time">Start by setting up your profile in Settings</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon primary"><i class="fas fa-calendar-plus"></i></div>
+              <div class="activity-content">
+                <div class="activity-title">Add your timetable</div>
+                <div class="activity-time">Go to Timetable page to add your weekly schedule</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon warning"><i class="fas fa-tasks"></i></div>
+              <div class="activity-content">
+                <div class="activity-title">Track assignments</div>
+                <div class="activity-time">Never miss a deadline again</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Access Grid -->
+    <div style="margin-top:24px;" data-aos="fade-up">
+      <div class="section-header">
+        <h3 class="section-title">Quick Access</h3>
+      </div>
+      <div class="quick-access-grid">
+        <a href="timetable.html" class="quick-access-card">
+          <div class="quick-access-icon" style="background:rgba(99,102,241,0.12);color:var(--color-primary);">
+            <i class="fas fa-calendar-week"></i>
+          </div>
+          <div class="quick-access-label">Timetable</div>
+          <div class="quick-access-desc">Weekly schedule</div>
+        </a>
+        <a href="productivity.html" class="quick-access-card">
+          <div class="quick-access-icon" style="background:rgba(239,68,68,0.12);color:var(--color-danger);">
+            <i class="fas fa-stopwatch"></i>
+          </div>
+          <div class="quick-access-label">Pomodoro</div>
+          <div class="quick-access-desc">Focus timer</div>
+        </a>
+        <a href="notes.html" class="quick-access-card">
+          <div class="quick-access-icon" style="background:rgba(245,158,11,0.12);color:var(--color-warning);">
+            <i class="fas fa-sticky-note"></i>
+          </div>
+          <div class="quick-access-label">Notes</div>
+          <div class="quick-access-desc">Quick notes</div>
+        </a>
+        <a href="coding-hub.html" class="quick-access-card">
+          <div class="quick-access-icon" style="background:rgba(16,185,129,0.12);color:var(--color-success);">
+            <i class="fas fa-code"></i>
+          </div>
+          <div class="quick-access-label">Coding Hub</div>
+          <div class="quick-access-desc">DSA practice</div>
+        </a>
+        <a href="analytics.html" class="quick-access-card">
+          <div class="quick-access-icon" style="background:rgba(6,182,212,0.12);color:var(--color-accent);">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="quick-access-label">Analytics</div>
+          <div class="quick-access-desc">Performance</div>
+        </a>
+        <a href="calendar.html" class="quick-access-card">
+          <div class="quick-access-icon" style="background:rgba(139,92,246,0.12);color:var(--color-secondary);">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="quick-access-label">Calendar</div>
+          <div class="quick-access-desc">Events & deadlines</div>
+        </a>
+        <a href="exams.html" class="quick-access-card">
+          <div class="quick-access-icon" style="background:rgba(236,72,153,0.12);color:#ec4899;">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="quick-access-label">Exams</div>
+          <div class="quick-access-desc">Upcoming exams</div>
+        </a>
+        <a href="study-plan.html" class="quick-access-card">
+          <div class="quick-access-icon" style="background:rgba(34,197,94,0.12);color:#22c55e;">
+            <i class="fas fa-brain"></i>
+          </div>
+          <div class="quick-access-label">Study Plan</div>
+          <div class="quick-access-desc">AI planner</div>
+        </a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="localstorage.js"></script>
+<script src="api.js"></script>
+<script src="cloud-sync.js"></script>
+<script src="theme.js"></script>
+<script src="loader.js"></script>
+<script src="scroll-top.js"></script>
+<script src="animations.js"></script>
+<script src="main.js"></script>
+<script src="ai-productivity-agent.js"></script>
+<script src="notifications.js"></script>
+<script>
+/* ---- Auth guard � robust session validation ---- */
+(function () {
+  try {
+    var rawSess = localStorage.getItem('sd_session') || sessionStorage.getItem('sd_session');
+    if (!rawSess) {
+      window.location.replace('login.html');
+      return;
+    }
+    // Parse and validate the session has a userId
+    var sess = JSON.parse(rawSess);
+    if (!sess || !sess.userId) {
+      localStorage.removeItem('sd_session');
+      sessionStorage.removeItem('sd_session');
+      window.location.replace('login.html');
+      return;
+    }
+    // Verify the user still exists in the users store
+    var users = JSON.parse(localStorage.getItem('sd_users') || '[]');
+    var validUser = users.find(function(u) { return u.id === sess.userId; });
+    if (!validUser) {
+      // Only redirect if there ARE other users � don't loop if storage was cleared
+      if (users.length > 0) {
+        localStorage.removeItem('sd_session');
+        sessionStorage.removeItem('sd_session');
+        window.location.replace('login.html');
+        return;
+      }
+    }
+    // Session is valid � renew timestamp so it stays alive on active use
+    sess.lastActive = Date.now();
+    localStorage.setItem('sd_session', JSON.stringify(sess));
+    sessionStorage.setItem('sd_session', JSON.stringify(sess));
+  } catch (e) { /* JSON parse error or storage blocked � allow through */ }
+})();
+
+function handleLogout() {
+  try {
+    localStorage.removeItem('sd_session');
+    sessionStorage.removeItem('sd_session');
+    localStorage.removeItem('sd_token');
+  } catch(e){}
+  window.location.replace('login.html');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  loadDashboardData();
+  renderAIAgent();
+  renderTodoList();
+  if ('Notification' in window && Notification.permission === 'default') {
+    var btn = document.getElementById('notif-perm-btn');
+    if (btn) btn.style.display = 'flex';
+  }
+});
+
+// When the backend finishes syncing this user's data into localStorage,
+// re-render the dashboard so it shows real, persisted data (not a blank state).
+window.addEventListener('studypro:hydrated', function () {
+  try {
+    loadDashboardData();
+    if (typeof renderAIAgent === 'function') renderAIAgent();
+    if (typeof renderTodoList === 'function') renderTodoList();
+  } catch (e) {}
+});
+
+// Refresh savings stat instantly whenever user returns to this tab/page
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible') {
+    refreshSavingsStat();
+  }
+});
+
+// Also listen for storage changes from other tabs/pages
+window.addEventListener('storage', function (e) {
+  if (e.key === 'sd_savings') refreshSavingsStat();
+});
+
+function refreshSavingsStat() {
+  var savings = SD.get(SD.KEYS.SAVINGS) || { totalSaved: 0, goal: 0 };
+  var el      = document.getElementById('stat-savings');
+  var goalEl  = document.getElementById('stat-savings-goal');
+  if (el) el.textContent = '?' + Number(savings.totalSaved || 0).toLocaleString('en-IN');
+  if (goalEl) {
+    if (savings.goal > 0) {
+      var pct = Math.min(100, Math.round(((savings.totalSaved || 0) / savings.goal) * 100));
+      goalEl.textContent = 'Goal: ?' + Number(savings.goal).toLocaleString('en-IN') + ' (' + pct + '%)';
+      goalEl.className   = pct >= 100 ? 'stat-change positive' : 'stat-change';
+    } else {
+      goalEl.textContent = '';
+    }
+  }
+}
+
+function loadDashboardData() {
+  // Greeting
+  const h = new Date().getHours();
+  const g = h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening';
+  const profile = SD.get(SD.KEYS.PROFILE);
+  const name = profile?.name || 'Student';
+  document.getElementById('dashboard-greeting').textContent = `${g}, ${name}!`;
+
+  // Streak
+  const streak = SD.getStreak();
+  document.getElementById('stat-streak').textContent = streak;
+  document.getElementById('streak-display').textContent = streak;
+
+  // Assignments
+  const assignments = SD.getArray(SD.KEYS.ASSIGNMENTS);
+  const pending = assignments.filter(a => !a.completed);
+  const overdue = pending.filter(a => a.dueDate && new Date(a.dueDate) < new Date());
+  document.getElementById('stat-pending').textContent = pending.length;
+  if (overdue.length > 0) {
+    document.getElementById('stat-overdue-note').innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${overdue.length} overdue`;
+    document.getElementById('stat-overdue-note').className = 'stat-change negative';
+  }
+
+  // Dashboard assignments list
+  const assignEl = document.getElementById('dashboard-assignments-list');
+  if (pending.length > 0) {
+    const sorted = pending.sort((a,b) => new Date(a.dueDate||'9999') - new Date(b.dueDate||'9999'));
+    const items = sorted.slice(0, 4).map(a => {
+      const isOverdue = a.dueDate && new Date(a.dueDate) < new Date();
+      const colors = { High: 'danger', Medium: 'warning', Low: 'success' };
+      return `<div class="assignment-item ${isOverdue ? 'overdue' : ''}">
+        <div class="assignment-info">
+          <div class="assignment-title">${a.title}</div>
+          <div class="assignment-meta">
+            <span><i class="fas fa-book"></i> ${a.subject || 'General'}</span>
+            <span><i class="fas fa-calendar"></i> ${a.dueDate || 'No due date'}</span>
+            <span class="badge badge-${colors[a.priority]||'primary'}">${a.priority || 'Medium'}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    assignEl.innerHTML = items;
+  }
+
+  // Attendance
+  const attendance = SD.getArray(SD.KEYS.ATTENDANCE);
+  if (attendance.length > 0) {
+    const totalPresent = attendance.reduce((s, sub) => s + (sub.attended || 0), 0);
+    const totalClasses = attendance.reduce((s, sub) => s + (sub.total || 0), 0);
+    if (totalClasses > 0) {
+      const pct = Math.round((totalPresent / totalClasses) * 100);
+      document.getElementById('stat-attendance').textContent = pct + '%';
+      const attStatus = document.getElementById('stat-att-status');
+      if (pct >= 85) { attStatus.innerHTML = '<i class="fas fa-check-circle"></i> Excellent'; attStatus.className = 'stat-change positive'; }
+      else if (pct >= 75) { attStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Borderline'; attStatus.className = 'stat-change'; attStatus.style.color = 'var(--color-warning)'; }
+      else { attStatus.innerHTML = '<i class="fas fa-times-circle"></i> Below 75%'; attStatus.className = 'stat-change negative'; }
+    }
+  }
+
+  // Exams
+  const exams = SD.getArray(SD.KEYS.EXAMS);
+  const upcoming = exams.filter(e => !e.completed && e.date)
+    .sort((a,b) => new Date(a.date) - new Date(b.date));
+  if (upcoming.length > 0) {
+    const next = upcoming[0];
+    const days = Math.ceil((new Date(next.date) - new Date()) / 86400000);
+    document.getElementById('stat-exam-days').textContent = days > 0 ? days : 'Today!';
+    document.getElementById('stat-exam-name').textContent = next.name || next.subject;
+
+    // Countdown card
+    const cdEl = document.getElementById('dashboard-exam-countdown');
+    const totalSec = Math.max(0, Math.floor((new Date(next.date + ' ' + (next.time||'09:00')) - new Date()) / 1000));
+    const d = Math.floor(totalSec / 86400);
+    const h2 = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const cls = d < 3 ? 'urgent' : d < 7 ? 'soon' : 'safe';
+    cdEl.innerHTML = `
+      <div class="countdown-card ${cls}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${next.name || next.subject}</strong>
+          <span class="badge badge-${cls==='urgent'?'danger':cls==='soon'?'warning':'success'}">${next.subject}</span>
+        </div>
+        <div class="countdown-display">
+          <div class="countdown-unit"><div class="countdown-value">${d}</div><div class="countdown-label">Days</div></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-unit"><div class="countdown-value">${String(h2).padStart(2,'0')}</div><div class="countdown-label">Hours</div></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-unit"><div class="countdown-value">${String(m).padStart(2,'0')}</div><div class="countdown-label">Mins</div></div>
+        </div>
+      </div>`;
+  }
+
+  // CGPA
+  const cgpa = SD.get(SD.KEYS.CGPA);
+  if (cgpa?.cgpa) {
+    document.getElementById('stat-cgpa').textContent = parseFloat(cgpa.cgpa).toFixed(2);
+    if (cgpa.target) {
+      const diff = (cgpa.target - cgpa.cgpa).toFixed(2);
+      const el = document.getElementById('stat-cgpa-target');
+      el.innerHTML = diff > 0 ? `${diff} to reach ${cgpa.target}` : '<i class="fas fa-trophy"></i> Target reached!';
+    }
+  }
+
+  // Today's classes from timetable
+  const timetable = SD.get(SD.KEYS.TIMETABLE) || {};
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const todayName = days[new Date().getDay()];
+  const todayClasses = timetable[todayName] || [];
+  const classesEl = document.getElementById('today-classes-list');
+  if (todayClasses.length > 0) {
+    classesEl.innerHTML = todayClasses.map(c => `
+      <div class="activity-item">
+        <div class="activity-icon primary"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div class="activity-content">
+          <div class="activity-title">${c.subject}</div>
+          <div class="activity-time">${c.time || ''} ${c.room ? '� Room ' + c.room : ''}</div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function renderAIAgent(refresh) {
+  const plan = refresh ? AIProductivityAgent.refreshPlan() : AIProductivityAgent.getTodayPlan();
+  const aiStats = AIProductivityAgent.getStats(plan);
+
+  // ---- Combined stats: AI Coach tasks + personal To-Do tasks ----
+  const myTodos = getCustomTodos();
+  const myDone = myTodos.filter(t => t.completed).length;
+  const totalTasks = aiStats.total + myTodos.length;
+  const doneTasks = aiStats.completed + myDone;
+  const combinedPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+  // Coach insight — now aware of your personal tasks
+  let insight = plan.insight || "You're on track! Follow today's plan.";
+  if (myTodos.length > 0) {
+    const pendingMine = myTodos.length - myDone;
+    if (pendingMine > 0) {
+      insight += ` You also have ${pendingMine} personal task${pendingMine > 1 ? 's' : ''} on your to-do list.`;
+    }
+  }
+  document.getElementById('ai-agent-insight').textContent = insight;
+
+  // Update stats (combined)
+  document.getElementById('ai-tasks-total').textContent = totalTasks;
+  document.getElementById('ai-tasks-done').textContent = doneTasks;
+  document.getElementById('ai-total-time').textContent = formatAgentTime(plan.totalMinutes || 0);
+  document.getElementById('ai-progress-pct').textContent = combinedPct + '%';
+  document.getElementById('ai-progress-fill').style.width = combinedPct + '%';
+
+  // Render tasks
+  const tasksEl = document.getElementById('ai-agent-tasks');
+  if (plan.tasks && plan.tasks.length > 0) {
+    tasksEl.innerHTML = plan.tasks.map(task => {
+      const priorityColors = { critical: 'danger', high: 'warning', medium: 'primary', low: 'success' };
+      const priorityLabels = { critical: 'Urgent', high: 'High', medium: 'Medium', low: 'Low' };
+      const typeIcons = {
+        'exam-prep': 'fa-book-open',
+        'assignment': 'fa-file-alt',
+        'coding': 'fa-code',
+        'study': 'fa-graduation-cap',
+        'revision': 'fa-redo-alt'
+      };
+      const color = priorityColors[task.priority] || 'primary';
+      const icon = typeIcons[task.type] || 'fa-tasks';
+
+      return `
+        <div class="ai-task-item ${task.completed ? 'completed' : ''} ${task.started && !task.completed ? 'in-progress' : ''}">
+          <div class="ai-task-left">
+            <div class="ai-task-icon ${color}"><i class="fas ${icon}"></i></div>
+            <div class="ai-task-info">
+              <div class="ai-task-title">${task.title}</div>
+              <div class="ai-task-reason">${task.reason}</div>
+              <div class="ai-task-meta">
+                <span class="badge badge-${color}">${priorityLabels[task.priority]}</span>
+                <span class="ai-task-duration"><i class="fas fa-clock"></i> ${task.duration} min</span>
+                <span class="ai-task-subject"><i class="fas fa-book"></i> ${task.subject}</span>
+              </div>
+            </div>
+          </div>
+          <div class="ai-task-actions">
+            ${task.completed
+              ? '<span class="ai-task-done-badge"><i class="fas fa-check-circle"></i> Done</span>'
+              : task.started
+                ? `<button class="btn btn-sm btn-success" onclick="completeAgentTask('${task.id}')"><i class="fas fa-check"></i> Complete</button>`
+                : `<button class="btn btn-sm btn-primary" onclick="startAgentTask('${task.id}')"><i class="fas fa-play"></i> Start</button>`
+            }
+            <button class="btn btn-sm btn-outline" title="Pin to To-Do List" onclick="pinAiTaskToTodo('${task.id}')"><i class="fas fa-thumbtack"></i></button>
+          </div>
+        </div>`;
+    }).join('');
+  } else {
+    tasksEl.innerHTML = `
+      <div class="ai-empty-state">
+        <i class="fas fa-check-circle"></i>
+        <p>No tasks for today. Add exams, assignments, or attendance data to get personalized recommendations.</p>
+      </div>`;
+  }
+
+  // Render alerts
+  const alertsEl = document.getElementById('ai-agent-alerts');
+  if (plan.recommendations && plan.recommendations.length > 0) {
+    alertsEl.innerHTML = plan.recommendations.slice(0, 3).map(rec => `
+      <div class="ai-alert ai-alert-${rec.type}">
+        <i class="fas ${rec.icon}"></i>
+        <span>${rec.message}</span>
+      </div>`).join('');
+  } else {
+    alertsEl.innerHTML = '';
+  }
+}
+
+function startAgentTask(taskId) {
+  AIProductivityAgent.startTask(taskId);
+  renderAIAgent();
+  renderTodoList();
+}
+
+function completeAgentTask(taskId) {
+  AIProductivityAgent.markTaskComplete(taskId);
+  renderAIAgent();
+  renderTodoList();
+}
+
+/* ============================================
+   TO-DO LIST (linked with AI Productivity Coach)
+   ============================================ */
+const TODO_KEY = 'sd_dashboard_todos';
+let todoFilter = 'all';
+
+function getCustomTodos() {
+  try { return SD.get(TODO_KEY) || []; } catch { return []; }
+}
+function saveCustomTodos(list) { SD.set(TODO_KEY, list); }
+
+function addTodo() {
+  const input = document.getElementById('todo-input');
+  if (!input) return;
+  const text = (input.value || '').trim();
+  if (!text) { input.focus(); return; }
+  const prioritySel = document.getElementById('todo-priority');
+  const priority = prioritySel ? prioritySel.value : 'medium';
+  const list = getCustomTodos();
+  list.push({ id: 'todo_' + Date.now().toString(36), text: text, priority: priority, completed: false, createdAt: Date.now() });
+  saveCustomTodos(list);
+  input.value = '';
+  input.focus();
+  syncTodoAndCoach();
+}
+
+/* ---- Change a personal task's priority ---- */
+function setTodoPriority(id, priority) {
+  const list = getCustomTodos();
+  const t = list.find(x => x.id === id);
+  if (t) { t.priority = priority; saveCustomTodos(list); syncTodoAndCoach(); }
+}
+
+/* ---- Keep To-Do list and AI Coach in sync (single source of truth) ---- */
+function syncTodoAndCoach() {
+  try { renderTodoList(); } catch (e) { console.error('renderTodoList failed:', e); }
+  try { renderAIAgent(); } catch (e) { console.error('renderAIAgent failed:', e); }
+}
+
+/* ---- Pin an AI Coach task into personal To-Do list ---- */
+function pinAiTaskToTodo(realId) {
+  try {
+    const plan = AIProductivityAgent.getTodayPlan();
+    const task = (plan.tasks || []).find(t => t.id === realId);
+    if (!task) return;
+    const list = getCustomTodos();
+    // Avoid duplicates
+    if (list.some(t => t.fromAi === realId)) {
+      if (window.App && App.toast) App.toast('Already pinned to your To-Do list', 'warning');
+      return;
+    }
+    list.push({
+      id: 'todo_' + Date.now().toString(36),
+      text: task.title,
+      priority: task.priority === 'critical' ? 'high' : (task.priority || 'medium'),
+      completed: false,
+      createdAt: Date.now(),
+      fromAi: realId
+    });
+    saveCustomTodos(list);
+    if (window.App && App.toast) App.toast('Pinned to your To-Do list', 'success');
+    syncTodoAndCoach();
+  } catch (e) { console.error('pin failed:', e); }
+}
+
+function toggleTodo(id) {
+  // AI Coach task?
+  if (id.startsWith('ai_')) {
+    const realId = id.slice(3);
+    const plan = AIProductivityAgent.getTodayPlan();
+    const task = (plan.tasks || []).find(t => t.id === realId);
+    if (task) {
+      if (task.completed) {
+        // Un-complete: reset the task
+        task.completed = false;
+        delete task.completedAt;
+        SD.set(AIProductivityAgent.STORAGE_KEY, plan);
+      } else {
+        AIProductivityAgent.markTaskComplete(realId);
+      }
+      renderAIAgent();
+    }
+  } else {
+    const list = getCustomTodos();
+    const t = list.find(x => x.id === id);
+    if (t) { t.completed = !t.completed; saveCustomTodos(list); }
+  }
+  syncTodoAndCoach();
+}
+
+function deleteTodo(id) {
+  if (id.startsWith('ai_')) {
+    // Remove a specific AI Coach task from today's plan
+    const realId = id.slice(3);
+    try {
+      const plan = AIProductivityAgent.getTodayPlan();
+      plan.tasks = (plan.tasks || []).filter(t => t.id !== realId);
+      SD.set(AIProductivityAgent.STORAGE_KEY, plan);
+    } catch (e) { console.error('Could not remove AI task:', e); }
+  } else {
+    const list = getCustomTodos().filter(x => x.id !== id);
+    saveCustomTodos(list);
+  }
+  syncTodoAndCoach();
+}
+
+function setTodoFilter(f) {
+  todoFilter = f;
+  document.querySelectorAll('.todo-filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === f);
+  });
+  renderTodoList();
+}
+
+function getMergedTodos() {
+  // AI Coach tasks (mapped) — guarded so a Coach error never blocks personal tasks
+  let aiTasks = [];
+  try {
+    if (typeof AIProductivityAgent !== 'undefined' && AIProductivityAgent.getTodayPlan) {
+      const plan = AIProductivityAgent.getTodayPlan();
+      aiTasks = (plan.tasks || []).map(t => ({
+        id: 'ai_' + t.id,
+        text: t.title,
+        meta: t.subject + ' · ' + t.duration + ' min',
+        completed: !!t.completed,
+        source: 'ai',
+        priority: t.priority
+      }));
+    }
+  } catch (e) {
+    console.error('AI Coach tasks unavailable for todo list:', e);
+  }
+  // Custom tasks
+  const custom = getCustomTodos().map(t => ({
+    id: t.id,
+    text: t.text,
+    meta: 'Personal task',
+    completed: !!t.completed,
+    source: 'mine',
+    priority: t.priority || 'medium'
+  }));
+
+  const merged = [...aiTasks, ...custom];
+
+  // Sort: incomplete first, then by priority High -> Medium -> Low
+  const rank = { critical: 0, high: 1, medium: 2, low: 3 };
+  merged.sort((a, b) => {
+    if (a.completed !== b.completed) return a.completed ? 1 : -1;
+    const ra = rank[a.priority] ?? 2;
+    const rb = rank[b.priority] ?? 2;
+    return ra - rb;
+  });
+
+  return merged;
+}
+
+function renderTodoList() {
+  const listEl = document.getElementById('todo-list');
+  if (!listEl) return;
+  let items = getMergedTodos();
+
+  // Apply filter
+  if (todoFilter === 'ai') items = items.filter(t => t.source === 'ai');
+  else if (todoFilter === 'mine') items = items.filter(t => t.source === 'mine');
+  else if (todoFilter === 'active') items = items.filter(t => !t.completed);
+  else if (todoFilter === 'done') items = items.filter(t => t.completed);
+
+  // Progress (based on all items regardless of filter)
+  const all = getMergedTodos();
+  const doneCount = all.filter(t => t.completed).length;
+  const pct = all.length ? Math.round((doneCount / all.length) * 100) : 0;
+  const countLabel = document.getElementById('todo-count-label');
+  const miniFill = document.getElementById('todo-mini-fill');
+  if (countLabel) countLabel.textContent = `${doneCount} / ${all.length} done`;
+  if (miniFill) miniFill.style.width = pct + '%';
+
+  if (items.length === 0) {
+    listEl.innerHTML = `<div class="todo-empty"><i class="fas fa-clipboard-check"></i><p>Nothing here. Add a task or check the AI Coach recommendations above.</p></div>`;
+    return;
+  }
+
+  const priorityColors = { critical: 'danger', high: 'danger', medium: 'warning', low: 'success' };
+  const priorityLabels = { critical: 'Urgent', high: 'High', medium: 'Medium', low: 'Low' };
+
+  listEl.innerHTML = items.map(t => {
+    const pKey = t.priority || 'medium';
+    const pColor = priorityColors[pKey] || 'warning';
+    const pLabel = priorityLabels[pKey] || 'Medium';
+
+    // Priority element: AI tasks read-only badge, personal tasks editable dropdown
+    const priorityEl = t.source === 'ai'
+      ? `<span class="todo-badge todo-badge-prio ${pColor}"><i class="fas fa-flag"></i> ${pLabel}</span>`
+      : `<select class="todo-prio-select ${pColor}" onchange="setTodoPriority('${t.id}', this.value)" title="Priority">
+           <option value="high" ${pKey==='high'?'selected':''}>High</option>
+           <option value="medium" ${pKey==='medium'?'selected':''}>Medium</option>
+           <option value="low" ${pKey==='low'?'selected':''}>Low</option>
+         </select>`;
+
+    return `
+    <div class="todo-item ${t.completed ? 'completed' : ''} todo-prio-${pColor}">
+      <button class="todo-check ${t.completed ? 'checked' : ''}" onclick="toggleTodo('${t.id}')" aria-label="Toggle">
+        <i class="fas ${t.completed ? 'fa-check-circle' : 'fa-circle'}"></i>
+      </button>
+      <div class="todo-content">
+        <div class="todo-text">${t.text}</div>
+        <div class="todo-meta">
+          ${t.source === 'ai'
+            ? `<span class="todo-badge todo-badge-ai"><i class="fas fa-robot"></i> AI Coach</span>`
+            : `<span class="todo-badge todo-badge-mine"><i class="fas fa-user"></i> Me</span>`}
+          <span class="todo-meta-text">${t.meta}</span>
+        </div>
+      </div>
+      <div class="todo-actions">
+        ${priorityEl}
+        <button class="todo-delete" onclick="deleteTodo('${t.id}')" title="${t.source === 'ai' ? 'Dismiss this AI task' : 'Delete task'}"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function formatAgentTime(minutes) {
+  if (minutes < 60) return minutes + 'm';
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m > 0 ? h + 'h ' + m + 'm' : h + 'h';
+}
+</script>
+</body>
+</html>
